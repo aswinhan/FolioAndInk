@@ -1,0 +1,6 @@
+{
+  "name": "Folio & Ink — Independent Online Bookstore",
+  "description": "An independent online bookshop featuring editorial curation, mood discovery, sample chapter reading, express UPI checkout, and a personal reading shelf.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

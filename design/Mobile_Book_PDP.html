@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Architecture of Monsoon — Mobile PDP — Folio &amp; Ink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b23f6c31be3e5654===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B4332',
+        'on-primary': '#FFFFFF',
+        'secondary': '#57534E',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#B4432C',
+        'on-tertiary': '#FFFFFF',
+        'neutral': '#FAF7F2',
+        'on-neutral': '#1C1917',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1917',
+        'surface-subtle': '#F2ECE1',
+        'ink': '#1C1917',
+        'border': '#E5DDD0',
+        'accent-gold': '#9A6B16',
+        'success': '#166534',
+        'warning': '#9A3412',
+        'danger': '#991B1B',
+        'admin-canvas': '#F8FAFC',
+        'admin-sidebar': '#142921',
+        'admin-sidebar-ink': '#E7EFEA',
+        'on-admin-sidebar': '#E7EFEA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-mono': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+        'drawer-slide': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-neutral text-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-[390px] mx-auto bg-neutral">
+
+    <!-- Mobile Top Bar -->
+    <header class="bg-surface border-b border-border sticky top-0 z-30 px-md py-sm flex items-center justify-between">
+      <button type="button" onclick="window.location.href=&#39;../mobile-home/MobileHome.html&#39;;" aria-label="Go back" class="w-[40px] h-[40px] inline-flex items-center justify-center rounded-md text-ink hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <span class="font-headline text-title-sm text-primary font-semibold">Folio &amp; Ink</span>
+      <div class="flex items-center gap-xs">
+        <button type="button" aria-label="Share book" class="w-[40px] h-[40px] inline-flex items-center justify-center rounded-md text-ink hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+        </button>
+        <button type="button" onclick="window.location.href=&#39;../mobile-express-checkout/MobileExpressCheckout.html&#39;;" aria-label="Shopping bag with 2 items" class="relative w-[40px] h-[40px] inline-flex items-center justify-center rounded-md text-ink hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">shopping_bag</span>
+          <span class="absolute top-0 right-0 min-w-5 h-5 px-xs bg-tertiary text-on-tertiary rounded-pill text-label-sm flex items-center justify-center tabular-nums font-semibold">2</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-md pb-24">
+      <!-- Swipeable 2:3 Cover Carousel + Floating Look Inside Pill -->
+      <section class="bg-surface-subtle border-b border-border py-lg px-md flex flex-col items-center gap-sm">
+        <div class="relative w-[220px] aspect-[2/3] rounded-sm overflow-hidden border border-border shadow-[0_6px_16px_rgba(28,25,23,0.12)] bg-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAazM1wgbal5FSWbkJU0o21m1rNV9-6Dlsketg8U2cpWhE0I7OaUyO1u0BeswQXd6VcHOdwHRnw9lPKtwahwCbXyteeeOwMZeccLoUWeGBnogYemjFEhnWBM19cA9xUb9PXbTmNC4_4sL2m966-qSRBDeg6T3Ro36MKv_YFTVaZNVV99TF1odJ79Qpv-ZwJKLX8oSEWtFlRYJBVlqzAnF43OyIr4_abxy1Gg3dmhlCWiy7c81MCAMRoIyyXMpAgsG0pRz8U" alt="The Architecture of Monsoon cover" class="w-full h-full object-cover" data-stitch-original-src="239da381c01fb06d===../../images/cover_monsoon_architecture.jpg">
+          <button type="button" class="absolute bottom-sm right-sm inline-flex items-center gap-xs px-sm py-xs bg-surface text-primary border border-primary rounded-pill text-label-sm font-semibold shadow-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_stories</span>
+            <span>Look Inside</span>
+          </button>
+        </div>
+
+        <!-- Pagination Dots -->
+        <div class="flex items-center gap-xs" aria-label="Cover gallery pagination">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span class="w-2 h-2 rounded-full bg-border"></span>
+          <span class="w-2 h-2 rounded-full bg-border"></span>
+          <span class="w-2 h-2 rounded-full bg-border"></span>
+        </div>
+      </section>
+
+      <!-- Title, Author, Rating & Mood Pills -->
+      <section class="px-md flex flex-col gap-xs">
+        <span class="font-mono text-label-mono text-primary">Malabar Chronicles · Book 1</span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-ink">The Architecture of Monsoon</h1>
+        <p class="text-body-sm text-secondary">
+          By <a href="#" class="text-primary font-semibold underline">Meera Subramanian</a>
+        </p>
+
+        <div class="flex items-center gap-sm pt-xs">
+          <span class="inline-flex items-center gap-xs text-body-sm font-semibold text-ink tabular-nums">
+            <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star_half</span>
+            4.5 ★ (128)
+          </span>
+          <span class="text-border">|</span>
+          <div class="flex items-center gap-xs">
+            <span class="px-sm py-xs bg-surface-subtle border border-border rounded-pill text-label-sm text-primary">Atmospheric</span>
+            <span class="px-sm py-xs bg-surface-subtle border border-border rounded-pill text-label-sm text-ink">Medium</span>
+            <span class="px-sm py-xs bg-surface-subtle border border-border rounded-pill text-label-sm text-secondary tabular-nums">348p</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontally Scrollable Selectable Edition Format Chips -->
+      <section class="px-md flex flex-col gap-xs">
+        <h2 class="text-label-sm text-secondary uppercase tracking-wider">Edition Format</h2>
+        <div class="flex gap-sm overflow-x-auto pb-xs">
+          <button type="button" aria-pressed="true" class="shrink-0 px-md py-sm bg-surface border-2 border-primary rounded-md flex flex-col items-start">
+            <span class="text-label-sm font-semibold text-ink">Paperback</span>
+            <span class="text-body-sm font-bold text-primary tabular-nums">₹499</span>
+          </button>
+          <button type="button" aria-pressed="false" class="shrink-0 px-md py-sm bg-surface border border-border rounded-md flex flex-col items-start">
+            <span class="text-label-sm font-semibold text-ink">Hardcover</span>
+            <span class="text-body-sm font-semibold text-ink tabular-nums">₹899</span>
+          </button>
+          <button type="button" aria-pressed="false" class="shrink-0 px-md py-sm bg-surface border border-border rounded-md flex flex-col items-start">
+            <span class="text-label-sm font-semibold text-ink">E-book (EPUB)</span>
+            <span class="text-body-sm font-semibold text-ink tabular-nums">₹299</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Compact Pin Code ETA Row -->
+      <section class="px-md">
+        <div class="bg-surface border border-border rounded-md p-sm flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-xs text-body-sm text-ink">
+            <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+            <span>Deliver to <strong class="font-mono">560038</strong> · Free by Thu, Dec 10</span>
+          </div>
+          <button type="button" class="text-label-sm text-primary font-semibold shrink-0">Change</button>
+        </div>
+      </section>
+
+      <!-- Expandable Synopsis & Reviews Preview -->
+      <section class="px-md flex flex-col gap-sm">
+        <details open class="bg-surface border border-border rounded-md p-md">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-label-lg text-ink">
+            <span>Synopsis &amp; Bookseller Note</span>
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="text-body-sm text-secondary pt-sm mt-sm border-t border-border text-pretty">
+            Every June, architect Nila Menon returns to her grandmother’s Fort Kochi courtyard—only to uncover four decades of hidden blueprints and unsent letters from the 1961 floods.
+          </p>
+        </details>
+
+        <details class="bg-surface border border-border rounded-md p-md">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-label-lg text-ink">
+            <span>Verified Reader Reviews (128)</span>
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="text-body-sm text-secondary pt-sm mt-sm border-t border-border">
+            “Luminous prose and zero bent corners in the kraft parcel.” — Ananya D. (5.0 ★)
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <!-- Permanently Anchored Bottom Sticky Buy Bar in Thumb Zone -->
+    <footer class="sticky bottom-0 z-30 bg-surface border-t border-border px-md py-sm flex items-center justify-between gap-sm">
+      <div class="flex flex-col">
+        <span class="text-title-sm font-bold text-ink tabular-nums">₹499</span>
+        <span class="text-label-sm text-secondary">Paperback · In Stock</span>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <button type="button" aria-label="Save to My Shelf" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded-md border border-border bg-surface text-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmark_border</span>
+        </button>
+        <button type="button" onclick="window.location.href=&#39;../mobile-express-checkout/MobileExpressCheckout.html&#39;;" class="h-[44px] px-lg inline-flex items-center justify-center gap-xs bg-tertiary text-on-tertiary rounded-md text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+          <span>Add to Bag</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

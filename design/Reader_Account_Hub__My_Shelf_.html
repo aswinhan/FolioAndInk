@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Shelf — Reader Account Hub — Folio &amp; Ink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b23f6c31be3e5654===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B4332',
+        'on-primary': '#FFFFFF',
+        'secondary': '#57534E',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#B4432C',
+        'on-tertiary': '#FFFFFF',
+        'neutral': '#FAF7F2',
+        'on-neutral': '#1C1917',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1917',
+        'surface-subtle': '#F2ECE1',
+        'ink': '#1C1917',
+        'border': '#E5DDD0',
+        'accent-gold': '#9A6B16',
+        'success': '#166534',
+        'warning': '#9A3412',
+        'danger': '#991B1B',
+        'admin-canvas': '#F8FAFC',
+        'admin-sidebar': '#142921',
+        'admin-sidebar-ink': '#E7EFEA',
+        'on-admin-sidebar': '#E7EFEA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-mono': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+        'drawer-slide': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-neutral text-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Storefront Header (Identical Shell) -->
+    <header class="bg-surface border-b border-border sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-lg">
+        <div class="flex items-center justify-between gap-lg py-md">
+          <a href="../editorial-homepage/EditorialHomepage.html" class="flex items-center gap-sm shrink-0">
+            <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tracking-tight">Folio &amp; Ink</span>
+          </a>
+
+          <form role="search" class="flex-1 max-w-xl" onsubmit="event.preventDefault(); window.location.href=&#39;../instant-search/InstantSearchOverlay.html&#39;;">
+            <label for="global-search" class="sr-only">Search books</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-secondary text-[20px] absolute left-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="global-search" type="search" onclick="window.location.href=&#39;../instant-search/InstantSearchOverlay.html&#39;;" placeholder="Search by title, author, ISBN-13, or mood..." class="w-full h-[44px] pl-2xl pr-xl bg-neutral text-ink placeholder:text-secondary text-body-sm border border-border rounded-md focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
+              <span data-design-text-token="label-mono" class="font-mono text-label-mono text-secondary bg-surface border border-border px-xs py-xs rounded-sm absolute right-sm pointer-events-none">⌘K</span>
+            </div>
+          </form>
+
+          <div class="flex items-center gap-sm shrink-0">
+            <a href="../reader-account/ReaderAccountHub.html" class="inline-flex items-center gap-xs h-[44px] px-sm bg-surface-subtle text-primary rounded-md font-semibold">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">bookmark</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Shelf</span>
+            </a>
+            <a href="../reader-account/ReaderAccountHub.html" class="inline-flex items-center gap-xs h-[44px] px-sm text-ink hover:bg-surface-subtle rounded-md">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Ananya</span>
+            </a>
+            <button type="button" onclick="window.location.href=&#39;../shopping-bag/ShoppingBagDrawer.html&#39;;" class="inline-flex items-center gap-sm h-[44px] px-md bg-surface text-ink border border-border rounded-md hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Bag</span>
+              <span role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-xs bg-tertiary text-on-tertiary rounded-pill tabular-nums">
+                <span data-design-text-token="label-sm" class="text-label-sm">0</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Reader Account Hub Horizontal Tabs -->
+        <nav aria-label="Reader account sections" class="flex items-center gap-xl border-t border-border">
+          <a href="#" class="text-label-lg text-primary font-semibold py-md border-b-2 border-primary">My Shelf</a>
+          <a href="#" class="text-label-lg text-secondary hover:text-ink py-md border-b-2 border-transparent">Orders &amp; Returns</a>
+          <a href="#" class="text-label-lg text-secondary hover:text-ink py-md border-b-2 border-transparent">Reading Goals</a>
+          <a href="#" class="text-label-lg text-secondary hover:text-ink py-md border-b-2 border-transparent">Privacy &amp; Consent</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+      <!-- Top Calm Annual Reading Goal Card on Soft Linen -->
+      <section class="bg-surface-subtle border border-border rounded-lg p-lg flex items-center justify-between gap-xl">
+        <div class="flex flex-col gap-sm flex-1">
+          <div class="flex items-center gap-md">
+            <h1 class="font-headline text-headline-md text-ink">2026 Reading Journey — <span class="tabular-nums">18 of 24</span> books read</h1>
+            <span class="px-md py-xs bg-surface border border-border rounded-pill text-label-sm text-success font-medium">1 book ahead of pace</span>
+          </div>
+          <div class="w-full max-w-2xl h-3 bg-surface border border-border rounded-pill overflow-hidden">
+            <div class="w-[75%] h-full bg-primary rounded-pill"></div>
+          </div>
+          <p class="text-body-sm text-secondary tabular-nums">75% complete · 6 books remaining before Dec 31</p>
+        </div>
+
+        <button type="button" class="h-[40px] px-md bg-surface text-primary border border-primary rounded-md text-label-sm font-semibold hover:bg-neutral shrink-0">Edit 2026 Goal</button>
+      </section>
+
+      <!-- Visual Shelf Filter Tabs -->
+      <div class="flex items-center justify-between border-b border-border pb-md flex-wrap gap-md">
+        <div class="flex items-center gap-sm">
+          <button type="button" class="px-md py-sm rounded-pill bg-primary text-on-primary text-label-sm font-semibold tabular-nums">Currently Reading (2)</button>
+          <button type="button" class="px-md py-sm rounded-pill bg-surface border border-border text-ink text-label-sm hover:bg-surface-subtle tabular-nums">Want to Read / TBR (14)</button>
+          <button type="button" class="px-md py-sm rounded-pill bg-surface border border-border text-ink text-label-sm hover:bg-surface-subtle tabular-nums">Read (18)</button>
+          <button type="button" class="px-md py-sm rounded-pill bg-surface border border-border text-ink text-label-sm hover:bg-surface-subtle tabular-nums">Did Not Finish / DNF (1)</button>
+        </div>
+        <span class="text-body-sm text-secondary">Showing 4 pinned titles from your shelves</span>
+      </div>
+
+      <!-- 4-Column Shelf Book Grid -->
+      <section class="grid grid-cols-4 gap-lg items-stretch">
+        <!-- Currently Reading 1 -->
+        <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+          <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAazM1wgbal5FSWbkJU0o21m1rNV9-6Dlsketg8U2cpWhE0I7OaUyO1u0BeswQXd6VcHOdwHRnw9lPKtwahwCbXyteeeOwMZeccLoUWeGBnogYemjFEhnWBM19cA9xUb9PXbTmNC4_4sL2m966-qSRBDeg6T3Ro36MKv_YFTVaZNVV99TF1odJ79Qpv-ZwJKLX8oSEWtFlRYJBVlqzAnF43OyIr4_abxy1Gg3dmhlCWiy7c81MCAMRoIyyXMpAgsG0pRz8U" alt="The Architecture of Monsoon" class="w-full h-full object-cover" data-stitch-original-src="239da381c01fb06d===../../images/cover_monsoon_architecture.jpg">
+            <span class="font-mono text-label-mono text-on-primary bg-primary px-sm py-xs rounded-sm absolute top-sm left-sm">Reading</span>
+          </div>
+          <div class="flex flex-col gap-xs flex-1">
+            <h2 class="font-headline text-body-md font-semibold text-ink">The Architecture of Monsoon</h2>
+            <p class="text-body-sm text-secondary">Meera Subramanian</p>
+            <div class="flex items-center justify-between text-label-sm pt-xs">
+              <span class="text-ink tabular-nums font-medium">Page 142 of 348</span>
+              <span class="text-secondary tabular-nums">41%</span>
+            </div>
+            <div class="w-full h-1.5 bg-surface-subtle rounded-pill overflow-hidden">
+              <div class="w-[41%] h-full bg-primary rounded-pill"></div>
+            </div>
+            <div class="flex items-center justify-between pt-xs">
+              <span class="inline-flex items-center gap-xs text-label-sm text-ink tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star_half</span>
+                4.5 ★
+              </span>
+              <span class="inline-flex items-center gap-xs text-label-sm text-secondary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_note</span>
+                2 notes
+              </span>
+            </div>
+          </div>
+          <button type="button" class="mt-auto h-[36px] w-full bg-surface text-primary border border-primary rounded-md text-label-sm font-semibold hover:bg-surface-subtle">Update Progress</button>
+        </article>
+
+        <!-- Currently Reading 2 -->
+        <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+          <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9cKbf8vFLmJ1j38h85Ug41Iosx8DkCagUt4xTSIRw1aEPUc7OJwurmsX3jDwPRIjbVNjWm3ViUP_ikSu5qnZDg4Hqf5DW79y5uDVnZei6ZWYlJ9_VuLwJCKldDell90NG1rIQQb_4JZw3TAOiXy8MXVkqGJMmLoJs_Z_zdbJfsgtixJKk2QrZP4FnCkfRt3HcqZJqbcQ729Jl180ye0bORT_qLLrWBoX1GF9v4NiXLEh0EzbM-1yVmmuo" alt="A History of Forgotten Spices" class="w-full h-full object-cover" data-stitch-original-src="e64c8a36d40beeff===../../images/cover_spice_trade.jpg">
+            <span class="font-mono text-label-mono text-on-primary bg-primary px-sm py-xs rounded-sm absolute top-sm left-sm">Reading</span>
+          </div>
+          <div class="flex flex-col gap-xs flex-1">
+            <h2 class="font-headline text-body-md font-semibold text-ink">A History of Forgotten Spices</h2>
+            <p class="text-body-sm text-secondary">Dr. Nandini Iyer</p>
+            <div class="flex items-center justify-between text-label-sm pt-xs">
+              <span class="text-ink tabular-nums font-medium">Page 210 of 290</span>
+              <span class="text-secondary tabular-nums">72%</span>
+            </div>
+            <div class="w-full h-1.5 bg-surface-subtle rounded-pill overflow-hidden">
+              <div class="w-[72%] h-full bg-primary rounded-pill"></div>
+            </div>
+            <div class="flex items-center justify-between pt-xs">
+              <span class="inline-flex items-center gap-xs text-label-sm text-ink tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                5.0 ★
+              </span>
+              <span class="inline-flex items-center gap-xs text-label-sm text-secondary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_note</span>
+                1 note
+              </span>
+            </div>
+          </div>
+          <button type="button" class="mt-auto h-[36px] w-full bg-surface text-primary border border-primary rounded-md text-label-sm font-semibold hover:bg-surface-subtle">Update Progress</button>
+        </article>
+
+        <!-- TBR Book 1 (Not yet owned -> Buy Paperback) -->
+        <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+          <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3BG69k4RzQZnBQCmfHbVNAMu0QKahIkPiZ3DtSh9Hx_ikZS6CCmIVkV12g4BcSSXQWhlQR2Otr-B8tL8U-Rm0NjGnLdOYEuz3cn8sN_P4rBj1gxDmhXeUyTx2XxftdRqyHT_EU8ASgP2ZG0GDKiIubImAoiqE3OKBklgFsglsndY2YLzQoaV6GWwiQf3ONkHf1_U9xtGJxoEaplzWyjj-5E57LgZuHPQaZRcaE7I128QB1QQPMsK8cAIy6A" alt="Shadows Along the Ghats" class="w-full h-full object-cover" data-stitch-original-src="be5ac260de52b116===../../images/cover_ghats_shadow.jpg">
+            <span class="font-mono text-label-mono text-ink bg-surface border border-border px-sm py-xs rounded-sm absolute top-sm left-sm">TBR</span>
+          </div>
+          <div class="flex flex-col gap-xs flex-1">
+            <h2 class="font-headline text-body-md font-semibold text-ink">Shadows Along the Ghats</h2>
+            <p class="text-body-sm text-secondary">Vikramaditya Rao</p>
+            <p class="text-label-sm text-secondary pt-xs">Saved 3 days ago · Atmospheric</p>
+          </div>
+          <button type="button" onclick="window.location.href=&#39;../shopping-bag/ShoppingBagDrawer.html&#39;;" class="mt-auto h-[36px] w-full bg-tertiary text-on-tertiary rounded-md text-label-sm font-semibold hover:opacity-90 tabular-nums">Buy Paperback · ₹449</button>
+        </article>
+
+        <!-- TBR Book 2 (Not yet owned -> Buy Paperback) -->
+        <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+          <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaHg61wpVD29qcc6R7DkkciAvSUQ50yGhSiZxXXiCI6b-HJhkMNPjgI_3rcEGSKh-bqYMJcirF05eXLFAjGSwRB3Yrdu_ayY4KDNx_1yQ5jIioxfM_0y-Xo4ZGZxtRZ3meQoXhvEQt-IJJIc8pIst-dW4TGdwZSuohMj_Cogs5dSgb4dCg9YCzvE5YAfdm2W1VymQDRzhxAPvFU2U8Tug8SJy4pkmSQmYvla5PJ3U9Mn4i2vRCe6DmkbPUPDBuJZo" alt="Bombay Nocturne" class="w-full h-full object-cover" data-stitch-original-src="5faaec1c0ed9a47a===../../images/cover_bombay_nocturne.jpg">
+            <span class="font-mono text-label-mono text-ink bg-surface border border-border px-sm py-xs rounded-sm absolute top-sm left-sm">TBR</span>
+          </div>
+          <div class="flex flex-col gap-xs flex-1">
+            <h2 class="font-headline text-body-md font-semibold text-ink">Bombay Nocturne</h2>
+            <p class="text-body-sm text-secondary">Cyrus Irani</p>
+            <p class="text-label-sm text-secondary pt-xs">Saved last week · Fast-Paced</p>
+          </div>
+          <button type="button" onclick="window.location.href=&#39;../shopping-bag/ShoppingBagDrawer.html&#39;;" class="mt-auto h-[36px] w-full bg-tertiary text-on-tertiary rounded-md text-label-sm font-semibold hover:opacity-90 tabular-nums">Buy Paperback · ₹425</button>
+        </article>
+      </section>
+
+      <!-- Compact Bottom Preview Panel: Recent Order & Quick Support -->
+      <section class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between flex-wrap gap-md">
+          <div class="flex items-center gap-md">
+            <h2 class="font-headline text-title-sm text-ink">Recent Order &amp; Quick Support</h2>
+            <span class="font-mono text-label-mono text-primary bg-surface-subtle border border-border px-sm py-xs rounded-sm">#FI-2026-8492</span>
+            <span class="text-body-sm text-secondary tabular-nums">2 books · ₹1,048 · Est. Thu, Dec 10</span>
+          </div>
+          <div class="flex items-center gap-md">
+            <button type="button" class="h-[36px] px-md bg-surface text-ink border border-border rounded-md text-label-sm font-semibold hover:bg-surface-subtle">Request Return / Replacement</button>
+            <a href="#" class="text-label-sm text-primary font-semibold hover:underline">Log Grievance / Track Ticket</a>
+          </div>
+        </div>
+
+        <!-- 4-Step Order Status Bar -->
+        <div class="grid grid-cols-4 gap-sm pt-sm border-t border-border">
+          <div class="flex items-center gap-xs text-success text-label-sm font-semibold">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span>Packed</span>
+          </div>
+          <div class="flex items-center gap-xs text-primary text-label-sm font-semibold">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+            <span>Shipped (In Transit)</span>
+          </div>
+          <div class="flex items-center gap-xs text-secondary text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radio_button_unchecked</span>
+            <span>Out for Delivery</span>
+          </div>
+          <div class="flex items-center gap-xs text-secondary text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radio_button_unchecked</span>
+            <span>Delivered</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Trust & Compliance Footer (Identical Shell) -->
+    <footer class="bg-surface-subtle border-t border-border mt-xl">
+      <div class="max-w-[1280px] mx-auto px-lg py-xl">
+        <div class="grid grid-cols-3 gap-lg pb-xl border-b border-border">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">local_shipping</span>
+            <div>
+              <p class="text-label-lg text-ink">Free shipping above ₹499</p>
+              <p class="text-body-sm text-secondary">Dispatched in eco-friendly kraft mailers across India</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">verified</span>
+            <div>
+              <p class="text-label-lg text-ink">100% Authentic Publisher Editions</p>
+              <p class="text-body-sm text-secondary">Sourced directly from independent &amp; global presses</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">assignment_return</span>
+            <div>
+              <p class="text-label-lg text-ink">Easy 7-Day Returns</p>
+              <p class="text-body-sm text-secondary">No-questions replacement for damaged corners or print defects</p>
+            </div>
+          </div>
+        </div>
+        <div class="pt-lg flex items-center justify-between text-body-sm text-secondary">
+          <p>© 2026 Folio &amp; Ink Booksellers Pvt. Ltd. · Independent Online Bookshop</p>
+          <div class="flex items-center gap-lg">
+            <a href="#" class="hover:text-primary">Privacy Notice</a>
+            <a href="#" class="hover:text-primary">Grievance Officer</a>
+            <a href="#" class="hover:text-primary">Legal Disclosures</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

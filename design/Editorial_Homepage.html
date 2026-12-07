@@ -1,0 +1,654 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio &amp; Ink — Independent Online Bookstore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b23f6c31be3e5654===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B4332',
+        'on-primary': '#FFFFFF',
+        'secondary': '#57534E',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#B4432C',
+        'on-tertiary': '#FFFFFF',
+        'neutral': '#FAF7F2',
+        'on-neutral': '#1C1917',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1917',
+        'surface-subtle': '#F2ECE1',
+        'ink': '#1C1917',
+        'border': '#E5DDD0',
+        'accent-gold': '#9A6B16',
+        'success': '#166534',
+        'warning': '#9A3412',
+        'danger': '#991B1B',
+        'admin-canvas': '#F8FAFC',
+        'admin-sidebar': '#142921',
+        'admin-sidebar-ink': '#E7EFEA',
+        'on-admin-sidebar': '#E7EFEA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-mono': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+        'drawer-slide': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-neutral text-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Storefront Header -->
+    <header class="bg-surface border-b border-border sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-lg">
+        <!-- Top Row: Wordmark, Search, Actions -->
+        <div class="flex items-center justify-between gap-lg py-md">
+          <a href="#" class="flex items-center gap-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+            <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tracking-tight">Folio &amp; Ink</span>
+          </a>
+
+          <form role="search" class="flex-1 max-w-xl" onsubmit="event.preventDefault(); window.location.href=&#39;../instant-search/InstantSearchOverlay.html&#39;;">
+            <label for="global-search" class="sr-only">Search books</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-secondary text-[20px] absolute left-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="global-search" type="search" onclick="window.location.href=&#39;../instant-search/InstantSearchOverlay.html&#39;;" placeholder="Search by title, author, ISBN-13, or mood..." class="w-full h-[44px] pl-2xl pr-xl bg-neutral text-ink placeholder:text-secondary text-body-sm border border-border rounded-md focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer">
+              <span data-design-text-token="label-mono" class="font-mono text-label-mono text-secondary bg-surface border border-border px-xs py-xs rounded-sm absolute right-sm pointer-events-none">⌘K</span>
+            </div>
+          </form>
+
+          <div class="flex items-center gap-sm shrink-0">
+            <a href="../reader-account/ReaderAccountHub.html" class="inline-flex items-center gap-xs h-[44px] px-sm text-ink hover:bg-surface-subtle rounded-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">bookmark</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">My Shelf</span>
+            </a>
+            <a href="../reader-account/ReaderAccountHub.html" class="inline-flex items-center gap-xs h-[44px] px-sm text-ink hover:bg-surface-subtle rounded-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Account</span>
+            </a>
+            <button type="button" onclick="window.location.href=&#39;../shopping-bag/ShoppingBagDrawer.html&#39;;" data-component-id="button-bag" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-sm h-[44px] px-md bg-surface text-ink border border-border rounded-md hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Bag</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-xs bg-tertiary text-on-tertiary rounded-pill tabular-nums">
+                <span data-design-text-token="label-sm" class="text-label-sm">2</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Primary Navigation -->
+        <nav aria-label="Primary bookstore categories" class="flex items-center gap-lg border-t border-border py-sm">
+          <a href="../category-catalog/CategoryCatalog.html" class="text-label-lg text-ink hover:text-primary py-xs border-b-2 border-transparent transition-colors duration-state-change">Fiction</a>
+          <a href="../category-catalog/CategoryCatalog.html" class="text-label-lg text-ink hover:text-primary py-xs border-b-2 border-transparent transition-colors duration-state-change">Non-Fiction</a>
+          <a href="../category-catalog/CategoryCatalog.html" class="text-label-lg text-ink hover:text-primary py-xs border-b-2 border-transparent transition-colors duration-state-change">Indian Writing</a>
+          <a href="../category-catalog/CategoryCatalog.html" class="text-label-lg text-ink hover:text-primary py-xs border-b-2 border-transparent transition-colors duration-state-change">Classics</a>
+          <a href="../curated-lists-quiz/CuratedListsAndQuiz.html" class="text-label-lg text-ink hover:text-primary py-xs border-b-2 border-transparent transition-colors duration-state-change">Curated Lists</a>
+          <a href="../curated-lists-quiz/CuratedListsAndQuiz.html" class="text-label-lg text-primary font-semibold py-xs border-b-2 border-transparent inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span>Book Quiz</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Split Editorial Hero on Soft Linen Tint -->
+      <section class="bg-surface-subtle border-b border-border">
+        <div class="max-w-[1280px] mx-auto px-lg py-2xl grid grid-cols-12 gap-xl items-center">
+          <div class="col-span-7 flex flex-col items-start gap-md">
+            <span data-design-text-token="label-mono" class="font-mono text-label-mono text-primary bg-surface border border-border px-sm py-xs rounded-sm uppercase tracking-widest inline-flex items-center gap-xs"><span class="material-symbols-outlined text-[14px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>BOOK OF THE MONTH</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-ink text-balance"><a href="../book-detail/BookDetailPage.html" class="hover:text-primary">The Architecture of Monsoon</a></h1>
+            <p data-design-text-token="title-sm" class="text-title-sm text-secondary">by <a href="../author-hub/AuthorSeriesHub.html" class="hover:text-primary underline">Meera Subramanian</a></p>
+
+            <blockquote class="border-l-2 border-accent-gold pl-md py-xs max-w-prose">
+              <p data-design-text-token="body-md" class="font-headline italic text-body-md text-ink text-pretty">
+                “A luminous meditation on ancestral courtyards, rain-washed memory, and the quiet resilience of coastal Madras. Keep a cup of filter coffee nearby.”
+              </p>
+              <footer class="text-label-sm text-secondary mt-xs">— Kavya R., Lead Fiction Bookseller</footer>
+            </blockquote>
+
+            <div class="flex flex-wrap items-center gap-sm pt-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-primary bg-surface border border-border px-md py-xs rounded-pill">Hardcover</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-secondary bg-surface border border-border px-md py-xs rounded-pill">Paperback</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-secondary bg-surface border border-border px-md py-xs rounded-pill">E-book</span>
+            </div>
+
+            <div class="flex items-baseline gap-md pt-xs">
+              <span data-design-text-token="headline-md" class="text-headline-md text-ink tabular-nums">₹549</span>
+              <span data-design-text-token="body-md" class="text-body-md text-secondary line-through tabular-nums">MRP ₹699</span>
+              <span data-design-text-token="label-mono" class="font-mono text-label-mono text-success">In Stock · Ships Today</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <!-- COMPONENT: button-buy -->
+              <button data-component-id="button-buy" data-component-type="button" data-component-variant="tertiary" type="button" onclick="window.location.href=&#39;../shopping-bag/ShoppingBagDrawer.html&#39;;" class="inline-flex items-center justify-center gap-sm h-[44px] px-lg bg-tertiary text-on-tertiary rounded-md border border-tertiary font-body transition-transform duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Add to Bag</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="window.location.href=&#39;../sample-reader/SampleReaderOverlay.html&#39;;" class="inline-flex items-center justify-center gap-sm h-[44px] px-lg bg-surface text-primary rounded-md border border-primary font-body transition-colors duration-state-change ease-state-change hover:bg-neutral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_stories</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Look Inside Chapter 1</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-span-5 flex justify-center">
+            <div class="w-[300px] aspect-[2/3] rounded-sm overflow-hidden border border-border shadow-[0_6px_16px_rgba(28,25,23,0.12)] bg-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAazM1wgbal5FSWbkJU0o21m1rNV9-6Dlsketg8U2cpWhE0I7OaUyO1u0BeswQXd6VcHOdwHRnw9lPKtwahwCbXyteeeOwMZeccLoUWeGBnogYemjFEhnWBM19cA9xUb9PXbTmNC4_4sL2m966-qSRBDeg6T3Ro36MKv_YFTVaZNVV99TF1odJ79Qpv-ZwJKLX8oSEWtFlRYJBVlqzAnF43OyIr4_abxy1Gg3dmhlCWiy7c81MCAMRoIyyXMpAgsG0pRz8U" alt="The Architecture of Monsoon by Meera Subramanian book cover" class="w-full h-full object-cover" data-stitch-original-src="239da381c01fb06d===../../images/cover_monsoon_architecture.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Browse by Reading Mood Bar -->
+      <section class="border-b border-border bg-neutral">
+        <div class="max-w-[1280px] mx-auto px-lg py-lg flex items-center justify-between gap-lg">
+          <div class="flex items-center gap-md flex-wrap">
+            <span data-design-text-token="label-lg" class="text-label-lg text-ink shrink-0">Browse by Reading Mood:</span>
+            <div class="flex flex-wrap items-center gap-sm" id="mood-pills">
+              <button type="button" onclick="window.location.href=&#39;../category-catalog/CategoryCatalog.html&#39;;" class="mood-pill px-md py-xs rounded-pill bg-primary text-on-primary text-label-sm border border-primary transition-colors duration-state-change">Atmospheric</button>
+              <button type="button" onclick="window.location.href=&#39;../category-catalog/CategoryCatalog.html&#39;;" class="mood-pill px-md py-xs rounded-pill bg-surface text-ink text-label-sm border border-border hover:bg-surface-subtle transition-colors duration-state-change">Fast-Paced</button>
+              <button type="button" onclick="window.location.href=&#39;../category-catalog/CategoryCatalog.html&#39;;" class="mood-pill px-md py-xs rounded-pill bg-surface text-ink text-label-sm border border-border hover:bg-surface-subtle transition-colors duration-state-change">Thought-Provoking</button>
+              <button type="button" onclick="window.location.href=&#39;../category-catalog/CategoryCatalog.html&#39;;" class="mood-pill px-md py-xs rounded-pill bg-surface text-ink text-label-sm border border-border hover:bg-surface-subtle transition-colors duration-state-change">Hopeful</button>
+              <button type="button" onclick="window.location.href=&#39;../category-catalog/CategoryCatalog.html&#39;;" class="mood-pill px-md py-xs rounded-pill bg-surface text-ink text-label-sm border border-border hover:bg-surface-subtle transition-colors duration-state-change">Dark &amp; Twisty</button>
+              <button type="button" onclick="window.location.href=&#39;../category-catalog/CategoryCatalog.html&#39;;" class="mood-pill px-md py-xs rounded-pill bg-surface text-ink text-label-sm border border-border hover:bg-surface-subtle transition-colors duration-state-change">Cozy</button>
+              <button type="button" onclick="window.location.href=&#39;../category-catalog/CategoryCatalog.html&#39;;" class="mood-pill px-md py-xs rounded-pill bg-surface text-ink text-label-sm border border-border hover:bg-surface-subtle transition-colors duration-state-change">Literary</button>
+            </div>
+          </div>
+          <a href="../category-catalog/CategoryCatalog.html" class="text-label-lg text-primary hover:underline shrink-0 inline-flex items-center gap-xs">
+            <span>All moods</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Shelf 1: Bestsellers Across India -->
+      <section class="max-w-[1280px] mx-auto px-lg py-2xl">
+        <div class="flex items-baseline justify-between mb-lg">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Bestsellers Across India</h2>
+          <a href="#" class="text-label-lg text-primary hover:underline inline-flex items-center gap-xs">
+            <span>View all</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-4 gap-lg items-stretch">
+          <!-- Book 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+            <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3BG69k4RzQZnBQCmfHbVNAMu0QKahIkPiZ3DtSh9Hx_ikZS6CCmIVkV12g4BcSSXQWhlQR2Otr-B8tL8U-Rm0NjGnLdOYEuz3cn8sN_P4rBj1gxDmhXeUyTx2XxftdRqyHT_EU8ASgP2ZG0GDKiIubImAoiqE3OKBklgFsglsndY2YLzQoaV6GWwiQf3ONkHf1_U9xtGJxoEaplzWyjj-5E57LgZuHPQaZRcaE7I128QB1QQPMsK8cAIy6A" alt="Shadows Along the Ghats cover" class="w-full h-full object-cover" data-stitch-original-src="be5ac260de52b116===../../images/cover_ghats_shadow.jpg">
+              <button type="button" aria-label="Save Shadows Along the Ghats to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-xs flex-1">
+              <h3 data-design-text-token="title-sm" class="font-headline text-title-sm text-ink line-clamp-2">Shadows Along the Ghats</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-secondary">Vikramaditya Rao</p>
+              <div class="flex items-center justify-between pt-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="text-body-sm text-ink tabular-nums font-medium">4.7</span>
+                  <span class="text-label-sm text-secondary tabular-nums">(318)</span>
+                </div>
+                <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Paperback</span>
+              </div>
+            </div>
+            <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+              <span class="text-title-sm text-ink tabular-nums font-semibold">₹449</span>
+              <span class="text-label-sm text-secondary line-through tabular-nums">₹599</span>
+            </footer>
+          </article>
+
+          <!-- Book 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+            <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnXD_ZPKQdt2w0H6fI2X23cVy1UKhH6sjjI9JjJWXpoR_n_RmFmoQtA-5y_F7BHZUol5pK9Bq5DgfeW-lYeuOoB_v_Brl73nMeal7YGzycN_DLoG-RYKsWM4xhfRfOmvITQERs0oMCg4djR65z5WgH6pEpTBdjqUIb9XN3e02J3Olk6ydKY4_7TLIy36uPSlSNwaJQES3BcA3oa1tTsfIh-L9p3CMuOWyuGzwa9AMbDqQm_3T5KyHkTde8jeE" alt="The Glass Banyan cover" class="w-full h-full object-cover" data-stitch-original-src="762d39900c17d6dc===../../images/cover_glass_banyan.jpg">
+              <span class="font-mono text-label-mono text-on-primary bg-primary px-sm py-xs rounded-sm absolute top-sm left-sm">Signed Edition</span>
+              <button type="button" aria-label="Save The Glass Banyan to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-xs flex-1">
+              <h3 data-design-text-token="title-sm" class="font-headline text-title-sm text-ink line-clamp-2">The Glass Banyan</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-secondary">Ananya Sen</p>
+              <div class="flex items-center justify-between pt-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="text-body-sm text-ink tabular-nums font-medium">4.9</span>
+                  <span class="text-label-sm text-secondary tabular-nums">(542)</span>
+                </div>
+                <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Hardcover</span>
+              </div>
+            </div>
+            <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+              <span class="text-title-sm text-ink tabular-nums font-semibold">₹699</span>
+              <span class="text-label-sm text-secondary line-through tabular-nums">₹899</span>
+            </footer>
+          </article>
+
+          <!-- Book 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+            <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtIeecQab5wekTaUOyh61T0nY8dEq9AyvqnyI4ffXbpMeKKXyLI4q7_pU-WD1bv81iFOfanPVYFnMJWYk62mg1_EYXvZS1IbHAqj63bxPe6ro2PgJQ8eX1sf3VMLA9rZ65USOGtBGJecm7Q-1bMiEWYvD56xBxngPRhL5XfVZ9wMXP4bTr2kIpbqxpZ2FnY6o1QLaJhrk_epLhiXqTaqmrUVBRbEzbFfQted0fB5xDnQLMUfQIPKRj2C2a" alt="The Salt Clock cover" class="w-full h-full object-cover" data-stitch-original-src="2f662879cdd91087===../../images/cover_salt_clock.jpg">
+              <button type="button" aria-label="Save The Salt Clock to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-xs flex-1">
+              <h3 data-design-text-token="title-sm" class="font-headline text-title-sm text-ink line-clamp-2">The Salt Clock</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-secondary">Siddharth Menon</p>
+              <div class="flex items-center justify-between pt-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="text-body-sm text-ink tabular-nums font-medium">4.6</span>
+                  <span class="text-label-sm text-secondary tabular-nums">(209)</span>
+                </div>
+                <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Paperback</span>
+              </div>
+            </div>
+            <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+              <span class="text-title-sm text-ink tabular-nums font-semibold">₹399</span>
+              <span class="text-label-sm text-secondary line-through tabular-nums">₹499</span>
+            </footer>
+          </article>
+
+          <!-- Book 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+            <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9cKbf8vFLmJ1j38h85Ug41Iosx8DkCagUt4xTSIRw1aEPUc7OJwurmsX3jDwPRIjbVNjWm3ViUP_ikSu5qnZDg4Hqf5DW79y5uDVnZei6ZWYlJ9_VuLwJCKldDell90NG1rIQQb_4JZw3TAOiXy8MXVkqGJMmLoJs_Z_zdbJfsgtixJKk2QrZP4FnCkfRt3HcqZJqbcQ729Jl180ye0bORT_qLLrWBoX1GF9v4NiXLEh0EzbM-1yVmmuo" alt="A History of Forgotten Spices cover" class="w-full h-full object-cover" data-stitch-original-src="e64c8a36d40beeff===../../images/cover_spice_trade.jpg">
+              <button type="button" aria-label="Save A History of Forgotten Spices to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-xs flex-1">
+              <h3 data-design-text-token="title-sm" class="font-headline text-title-sm text-ink line-clamp-2">A History of Forgotten Spices</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-secondary">Dr. Nandini Iyer</p>
+              <div class="flex items-center justify-between pt-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="text-body-sm text-ink tabular-nums font-medium">4.8</span>
+                  <span class="text-label-sm text-secondary tabular-nums">(176)</span>
+                </div>
+                <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Hardcover</span>
+              </div>
+            </div>
+            <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+              <span class="text-title-sm text-ink tabular-nums font-semibold">₹749</span>
+              <span class="text-label-sm text-secondary line-through tabular-nums">₹950</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Shelf 2: Booksellers' Staff Picks -->
+      <section class="bg-surface-subtle border-y border-border">
+        <div class="max-w-[1280px] mx-auto px-lg py-2xl">
+          <div class="flex items-baseline justify-between mb-lg">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Booksellers&#39; Staff Picks</h2>
+            <a href="#" class="text-label-lg text-primary hover:underline inline-flex items-center gap-xs">
+              <span>Read all staff notes</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-4 gap-lg items-stretch">
+            <!-- Pick 1 -->
+            <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+              <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaHg61wpVD29qcc6R7DkkciAvSUQ50yGhSiZxXXiCI6b-HJhkMNPjgI_3rcEGSKh-bqYMJcirF05eXLFAjGSwRB3Yrdu_ayY4KDNx_1yQ5jIioxfM_0y-Xo4ZGZxtRZ3meQoXhvEQt-IJJIc8pIst-dW4TGdwZSuohMj_Cogs5dSgb4dCg9YCzvE5YAfdm2W1VymQDRzhxAPvFU2U8Tug8SJy4pkmSQmYvla5PJ3U9Mn4i2vRCe6DmkbPUPDBuJZo" alt="Bombay Nocturne cover" class="w-full h-full object-cover" data-stitch-original-src="5faaec1c0ed9a47a===../../images/cover_bombay_nocturne.jpg">
+                <span class="font-mono text-label-mono text-on-primary bg-primary px-sm py-xs rounded-sm absolute top-sm left-sm">Staff Pick</span>
+                <button type="button" aria-label="Save Bombay Nocturne to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-xs flex-1">
+                <h3 class="font-headline text-title-sm text-ink line-clamp-2">Bombay Nocturne</h3>
+                <p class="text-body-sm text-secondary">Cyrus Irani</p>
+                <p class="text-label-sm text-primary italic line-clamp-1">“Jazz-age Mumbai mystery you&#39;ll finish in one sitting.” — Arjun</p>
+                <div class="flex items-center justify-between pt-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="text-body-sm text-ink tabular-nums font-medium">4.8</span>
+                    <span class="text-label-sm text-secondary tabular-nums">(94)</span>
+                  </div>
+                  <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Paperback</span>
+                </div>
+              </div>
+              <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+                <span class="text-title-sm text-ink tabular-nums font-semibold">₹425</span>
+                <span class="text-label-sm text-secondary line-through tabular-nums">₹550</span>
+              </footer>
+            </article>
+
+            <!-- Pick 2 -->
+            <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+              <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVAas62fvFonvLcH4qTAlwvmOtOPHltjaNI-Y2n1NAaGpDEletA4nVjSzF6bLNnfrbeSprAtVl5UMm7BU9LbKz_-i4yUw6MBwbtZKGHpwHZANUm92QCPgG4U_Fd9tngtJP03PuhK_JnhK12-rSONt_X8coKv_of5tQOiXxk56NOD0JjOqWkvFwM8lix194c8HwQ3GEuoU1SQzQMBGgRIPTeVqogKb63D_wEdknEAr9tQQiEt7RYi0eAEkh" alt="Letters on Paper Boats cover" class="w-full h-full object-cover" data-stitch-original-src="eb43de9ed56eb481===../../images/cover_paper_boats.jpg">
+                <span class="font-mono text-label-mono text-on-primary bg-primary px-sm py-xs rounded-sm absolute top-sm left-sm">Staff Pick</span>
+                <button type="button" aria-label="Save Letters on Paper Boats to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-xs flex-1">
+                <h3 class="font-headline text-title-sm text-ink line-clamp-2">Letters on Paper Boats</h3>
+                <p class="text-body-sm text-secondary">Rituparna Bose</p>
+                <p class="text-label-sm text-primary italic line-clamp-1">“Tender epistolary fiction set along the Hooghly.” — Kavya</p>
+                <div class="flex items-center justify-between pt-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="text-body-sm text-ink tabular-nums font-medium">4.9</span>
+                    <span class="text-label-sm text-secondary tabular-nums">(151)</span>
+                  </div>
+                  <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Paperback</span>
+                </div>
+              </div>
+              <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+                <span class="text-title-sm text-ink tabular-nums font-semibold">₹349</span>
+                <span class="text-label-sm text-secondary line-through tabular-nums">₹450</span>
+              </footer>
+            </article>
+
+            <!-- Pick 3 -->
+            <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+              <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2ZQO3j70eoc-or0xHJ0dANuX6W8z9elG4mNbHrOhl6AnBiqIS6eFxp_i25xtsPuMzdlrnVdjNDxKcua8oyJiERhaoLlmeCGdpBhaMGVfedz3Y0CQpfzWghuVbULNkd5yOz-t_RW3TKLi1oIh8TrnoBGn4BMhaekOu-LUe8I0hoYmNO-uOaug09-Z1tKdK9UhHoU49YpBiTmAF_6xnzEkwM8w5NtRV5B3TVJgZX5taZEtupWNLQGo21l9TUQ" alt="The Nilgiri Tea Planter cover" class="w-full h-full object-cover" data-stitch-original-src="e4f79f7f2e56a729===../../images/cover_nilgiri_tea.jpg">
+                <span class="font-mono text-label-mono text-on-primary bg-primary px-sm py-xs rounded-sm absolute top-sm left-sm">Staff Pick</span>
+                <button type="button" aria-label="Save The Nilgiri Tea Planter to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-xs flex-1">
+                <h3 class="font-headline text-title-sm text-ink line-clamp-2">The Nilgiri Tea Planter</h3>
+                <p class="text-body-sm text-secondary">Devika Krishnan</p>
+                <p class="text-label-sm text-primary italic line-clamp-1">“Lush family saga across three generations in Coonoor.” — Rohan</p>
+                <div class="flex items-center justify-between pt-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="text-body-sm text-ink tabular-nums font-medium">4.7</span>
+                    <span class="text-label-sm text-secondary tabular-nums">(264)</span>
+                  </div>
+                  <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Hardcover</span>
+                </div>
+              </div>
+              <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+                <span class="text-title-sm text-ink tabular-nums font-semibold">₹599</span>
+                <span class="text-label-sm text-secondary line-through tabular-nums">₹799</span>
+              </footer>
+            </article>
+
+            <!-- Pick 4 -->
+            <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+              <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDI5vKpYY25rY7TwtLBXF1l0MYHREl518H9teRRKPT7-Pe_inOjSVYbSvOrqT5vUbKUa-VHJC-O0kSwIqOuyWnbXQp3s8TQLxQc19ClGpqMnDadglW5Rwd4F47bfhN2g2GokYwEv4U8lnL7ZILKwf5MJbLqOzcMDpRxo8l6pCSjztg4ukMnzJgOlpfnmR7lUdEgS9Fv4sHQRg7mRzR95McV_ArdomGWUAr7apbnFhj2-wgw6ZRBbH9jxZInzLTthGFA" alt="The Silent Courtyard cover" class="w-full h-full object-cover" data-stitch-original-src="a9764a90891ae787===../../images/cover_silent_courtyard.jpg">
+                <span class="font-mono text-label-mono text-on-primary bg-primary px-sm py-xs rounded-sm absolute top-sm left-sm">Staff Pick</span>
+                <button type="button" aria-label="Save The Silent Courtyard to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-xs flex-1">
+                <h3 class="font-headline text-title-sm text-ink line-clamp-2">The Silent Courtyard</h3>
+                <p class="text-body-sm text-secondary">Farhan Qureshi</p>
+                <p class="text-label-sm text-primary italic line-clamp-1">“Quietly devastating short stories from Old Delhi.” — Meera</p>
+                <div class="flex items-center justify-between pt-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="text-body-sm text-ink tabular-nums font-medium">4.8</span>
+                    <span class="text-label-sm text-secondary tabular-nums">(118)</span>
+                  </div>
+                  <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Paperback</span>
+                </div>
+              </div>
+              <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+                <span class="text-title-sm text-ink tabular-nums font-semibold">₹379</span>
+                <span class="text-label-sm text-secondary line-through tabular-nums">₹499</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shelf 3: Translated & Award Winners -->
+      <section class="max-w-[1280px] mx-auto px-lg py-2xl">
+        <div class="flex items-baseline justify-between mb-lg">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Translated &amp; Award Winners</h2>
+          <a href="#" class="text-label-lg text-primary hover:underline inline-flex items-center gap-xs">
+            <span>Explore translations</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-4 gap-lg items-stretch">
+          <!-- Trans 1 -->
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+            <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9sp2EJ11d-3Vw6GYG1ynrq1TrlcpSfM1PgO59-Ss0od9rTCEzZpDijvuVFQx7ARevsc7y_SU8mKGU995Ez-fgkglPwr5vWeIq6jhurjChub8NXyGJvtsDSYhU3bF-EvPoxojGGAvm6CV5lVHanLJ_ZtKlgMOttUI932CACawi0kalm2JEUkjNeagfV4sYgbuKHEsTQs7PD5FSM9vw83wURVH2zFexIFlKv0RU492Sgpc1H7uDfHmbNNM" alt="Tomb of Sand cover" class="w-full h-full object-cover" data-stitch-original-src="f0448dbe33649538===../../images/cover_tomb_sand.jpg">
+              <span class="font-mono text-label-mono text-on-primary bg-accent-gold px-sm py-xs rounded-sm absolute top-sm left-sm">Booker Winner</span>
+              <button type="button" aria-label="Save Tomb of Sand to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-xs flex-1">
+              <h3 class="font-headline text-title-sm text-ink line-clamp-2">Tomb of Sand</h3>
+              <p class="text-body-sm text-secondary">Geetanjali Shree · Tr. Daisy Rockwell</p>
+              <div class="flex items-center justify-between pt-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="text-body-sm text-ink tabular-nums font-medium">4.8</span>
+                  <span class="text-label-sm text-secondary tabular-nums">(680)</span>
+                </div>
+                <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Paperback</span>
+              </div>
+            </div>
+            <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+              <span class="text-title-sm text-ink tabular-nums font-semibold">₹475</span>
+              <span class="text-label-sm text-secondary line-through tabular-nums">₹599</span>
+            </footer>
+          </article>
+
+          <!-- Trans 2 -->
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+            <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAazM1wgbal5FSWbkJU0o21m1rNV9-6Dlsketg8U2cpWhE0I7OaUyO1u0BeswQXd6VcHOdwHRnw9lPKtwahwCbXyteeeOwMZeccLoUWeGBnogYemjFEhnWBM19cA9xUb9PXbTmNC4_4sL2m966-qSRBDeg6T3Ro36MKv_YFTVaZNVV99TF1odJ79Qpv-ZwJKLX8oSEWtFlRYJBVlqzAnF43OyIr4_abxy1Gg3dmhlCWiy7c81MCAMRoIyyXMpAgsG0pRz8U" alt="The Architecture of Monsoon cover" class="w-full h-full object-cover" data-stitch-original-src="239da381c01fb06d===../../images/cover_monsoon_architecture.jpg">
+              <button type="button" aria-label="Save The Architecture of Monsoon to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-xs flex-1">
+              <h3 class="font-headline text-title-sm text-ink line-clamp-2">The Architecture of Monsoon</h3>
+              <p class="text-body-sm text-secondary">Meera Subramanian</p>
+              <div class="flex items-center justify-between pt-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="text-body-sm text-ink tabular-nums font-medium">4.9</span>
+                  <span class="text-label-sm text-secondary tabular-nums">(412)</span>
+                </div>
+                <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Hardcover</span>
+              </div>
+            </div>
+            <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+              <span class="text-title-sm text-ink tabular-nums font-semibold">₹549</span>
+              <span class="text-label-sm text-secondary line-through tabular-nums">₹699</span>
+            </footer>
+          </article>
+
+          <!-- Trans 3 -->
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+            <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnXD_ZPKQdt2w0H6fI2X23cVy1UKhH6sjjI9JjJWXpoR_n_RmFmoQtA-5y_F7BHZUol5pK9Bq5DgfeW-lYeuOoB_v_Brl73nMeal7YGzycN_DLoG-RYKsWM4xhfRfOmvITQERs0oMCg4djR65z5WgH6pEpTBdjqUIb9XN3e02J3Olk6ydKY4_7TLIy36uPSlSNwaJQES3BcA3oa1tTsfIh-L9p3CMuOWyuGzwa9AMbDqQm_3T5KyHkTde8jeE" alt="Stories from a Malabar Verandah cover" class="w-full h-full object-cover" data-stitch-original-src="762d39900c17d6dc===../../images/cover_glass_banyan.jpg">
+              <button type="button" aria-label="Save Stories from a Malabar Verandah to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-xs flex-1">
+              <h3 class="font-headline text-title-sm text-ink line-clamp-2">Stories from a Malabar Verandah</h3>
+              <p class="text-body-sm text-secondary">K. R. Narayanan · Tr. Priya Nair</p>
+              <div class="flex items-center justify-between pt-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="text-body-sm text-ink tabular-nums font-medium">4.7</span>
+                  <span class="text-label-sm text-secondary tabular-nums">(205)</span>
+                </div>
+                <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Paperback</span>
+              </div>
+            </div>
+            <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+              <span class="text-title-sm text-ink tabular-nums font-semibold">₹389</span>
+              <span class="text-label-sm text-secondary line-through tabular-nums">₹499</span>
+            </footer>
+          </article>
+
+          <!-- Trans 4 -->
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col gap-sm h-full">
+            <div class="relative aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtIeecQab5wekTaUOyh61T0nY8dEq9AyvqnyI4ffXbpMeKKXyLI4q7_pU-WD1bv81iFOfanPVYFnMJWYk62mg1_EYXvZS1IbHAqj63bxPe6ro2PgJQ8eX1sf3VMLA9rZ65USOGtBGJecm7Q-1bMiEWYvD56xBxngPRhL5XfVZ9wMXP4bTr2kIpbqxpZ2FnY6o1QLaJhrk_epLhiXqTaqmrUVBRbEzbFfQted0fB5xDnQLMUfQIPKRj2C2a" alt="The Sea at Tranquebar cover" class="w-full h-full object-cover" data-stitch-original-src="2f662879cdd91087===../../images/cover_salt_clock.jpg">
+              <button type="button" aria-label="Save The Sea at Tranquebar to TBR shelf" class="absolute top-sm right-sm w-[32px] h-[32px] rounded-full bg-surface border border-border flex items-center justify-center text-secondary hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-xs flex-1">
+              <h3 class="font-headline text-title-sm text-ink line-clamp-2">The Sea at Tranquebar</h3>
+              <p class="text-body-sm text-secondary">Perumal Murugan · Tr. Janaki R.</p>
+              <div class="flex items-center justify-between pt-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="text-body-sm text-ink tabular-nums font-medium">4.8</span>
+                  <span class="text-label-sm text-secondary tabular-nums">(340)</span>
+                </div>
+                <span class="text-label-sm text-primary bg-surface-subtle px-sm py-xs rounded-pill">Paperback</span>
+              </div>
+            </div>
+            <footer class="pt-sm border-t border-border flex items-baseline gap-sm">
+              <span class="text-title-sm text-ink tabular-nums font-semibold">₹410</span>
+              <span class="text-label-sm text-secondary line-through tabular-nums">₹525</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Trust & Compliance Footer -->
+    <footer class="bg-surface-subtle border-t border-border mt-xl">
+      <div class="max-w-[1280px] mx-auto px-lg py-xl">
+        <div class="grid grid-cols-3 gap-lg pb-xl border-b border-border">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">local_shipping</span>
+            <div>
+              <p class="text-label-lg text-ink">Free shipping above ₹499</p>
+              <p class="text-body-sm text-secondary">Dispatched in eco-friendly kraft mailers across India</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">verified</span>
+            <div>
+              <p class="text-label-lg text-ink">100% Authentic Publisher Editions</p>
+              <p class="text-body-sm text-secondary">Sourced directly from independent &amp; global presses</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">assignment_return</span>
+            <div>
+              <p class="text-label-lg text-ink">Easy 7-Day Returns</p>
+              <p class="text-body-sm text-secondary">No-questions replacement for damaged corners or print defects</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-lg flex items-center justify-between text-body-sm text-secondary">
+          <p>© 2026 Folio &amp; Ink Booksellers Pvt. Ltd. · Independent Online Bookshop</p>
+          <div class="flex items-center gap-lg">
+            <a href="#" class="hover:text-primary">Privacy Notice</a>
+            <a href="#" class="hover:text-primary">Grievance Officer</a>
+            <a href="#" class="hover:text-primary">Legal Disclosures</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.mood-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.mood-pill').forEach(function (b) {
+          b.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+          b.classList.add('bg-surface', 'text-ink', 'border-border');
+        });
+        btn.classList.remove('bg-surface', 'text-ink', 'border-border');
+        btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+      });
+    });
+    document.querySelectorAll('main article').forEach(function (card) {
+      card.classList.add('cursor-pointer');
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('button, a')) return;
+        window.location.href = '../book-detail/BookDetailPage.html';
+      });
+    });
+  </script>
+
+
+</body></html>

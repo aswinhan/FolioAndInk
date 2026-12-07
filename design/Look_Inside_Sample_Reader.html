@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Look Inside: The Architecture of Monsoon — Folio &amp; Ink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b23f6c31be3e5654===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B4332',
+        'on-primary': '#FFFFFF',
+        'secondary': '#57534E',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#B4432C',
+        'on-tertiary': '#FFFFFF',
+        'neutral': '#FAF7F2',
+        'on-neutral': '#1C1917',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1917',
+        'surface-subtle': '#F2ECE1',
+        'ink': '#1C1917',
+        'border': '#E5DDD0',
+        'accent-gold': '#9A6B16',
+        'success': '#166534',
+        'warning': '#9A3412',
+        'danger': '#991B1B',
+        'admin-canvas': '#F8FAFC',
+        'admin-sidebar': '#142921',
+        'admin-sidebar-ink': '#E7EFEA',
+        'on-admin-sidebar': '#E7EFEA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-mono': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+        'drawer-slide': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-neutral text-ink font-body antialiased">
+  <div class="min-h-screen relative">
+
+    <!-- Dimmed PDP Silhouette Behind Reader Modal -->
+    <div aria-hidden="true" class="opacity-35 pointer-events-none select-none">
+      <header class="bg-surface border-b border-border">
+        <div class="max-w-[1280px] mx-auto px-lg py-md flex items-center justify-between gap-lg">
+          <span class="w-32 h-7 bg-primary/20 rounded-sm"></span>
+          <span class="w-96 h-[44px] bg-neutral border border-border rounded-md"></span>
+          <span class="w-24 h-[44px] bg-surface border border-border rounded-md"></span>
+        </div>
+      </header>
+      <div class="max-w-[1280px] mx-auto px-lg py-xl grid grid-cols-12 gap-2xl">
+        <div class="col-span-5 flex justify-center">
+          <div class="w-[320px] aspect-[2/3] rounded-sm overflow-hidden border border-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAazM1wgbal5FSWbkJU0o21m1rNV9-6Dlsketg8U2cpWhE0I7OaUyO1u0BeswQXd6VcHOdwHRnw9lPKtwahwCbXyteeeOwMZeccLoUWeGBnogYemjFEhnWBM19cA9xUb9PXbTmNC4_4sL2m966-qSRBDeg6T3Ro36MKv_YFTVaZNVV99TF1odJ79Qpv-ZwJKLX8oSEWtFlRYJBVlqzAnF43OyIr4_abxy1Gg3dmhlCWiy7c81MCAMRoIyyXMpAgsG0pRz8U" alt class="w-full h-full object-cover" data-stitch-original-src="239da381c01fb06d===../../images/cover_monsoon_architecture.jpg">
+          </div>
+        </div>
+        <div class="col-span-7 flex flex-col gap-md">
+          <span class="w-40 h-5 bg-border rounded-sm"></span>
+          <span class="w-full h-12 bg-border rounded-sm"></span>
+          <span class="w-64 h-6 bg-border rounded-sm"></span>
+          <span class="w-full h-40 bg-surface border border-border rounded-md"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Distraction-Free Reading Modal -->
+    <div class="fixed inset-0 bg-ink/60 z-40 flex items-center justify-center p-lg">
+      <div id="reader-shell" role="dialog" aria-modal="true" aria-label="Chapter 1 sample reader" class="w-full max-w-[960px] bg-neutral border border-border rounded-lg shadow-2xl flex flex-col overflow-hidden max-h-[92vh]">
+
+        <!-- Slim Top Toolbar -->
+        <header class="bg-surface border-b border-border px-lg py-sm flex items-center justify-between gap-md shrink-0">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">auto_stories</span>
+            <p class="text-body-sm font-semibold text-ink truncate">The Architecture of Monsoon</p>
+            <span class="text-body-sm text-secondary truncate">— Meera Subramanian</span>
+          </div>
+
+          <div class="flex items-center gap-md shrink-0">
+            <!-- Theme Toggle: Paper / Sepia / Dark -->
+            <div class="flex items-center bg-neutral border border-border rounded-md p-xs gap-xs" role="group" aria-label="Reading theme">
+              <button type="button" data-theme="paper" class="theme-btn px-sm py-xs rounded-sm bg-surface text-ink text-label-sm font-semibold border border-border">Paper</button>
+              <button type="button" data-theme="sepia" class="theme-btn px-sm py-xs rounded-sm text-secondary text-label-sm hover:text-ink">Sepia</button>
+              <button type="button" data-theme="dark" class="theme-btn px-sm py-xs rounded-sm text-secondary text-label-sm hover:text-ink">Dark</button>
+            </div>
+
+            <!-- Font Size Controls -->
+            <div class="flex items-center border border-border rounded-md bg-surface">
+              <button type="button" id="font-dec" aria-label="Decrease font size" class="h-[32px] px-sm text-label-sm text-ink hover:bg-surface-subtle border-r border-border">A-</button>
+              <button type="button" id="font-inc" aria-label="Increase font size" class="h-[32px] px-sm text-label-sm text-ink hover:bg-surface-subtle">A+</button>
+            </div>
+
+            <!-- Progress Indicator -->
+            <span class="font-mono text-label-mono text-secondary tabular-nums">Page 3 of 18 · Sample Preview</span>
+
+            <!-- Close Button -->
+            <button type="button" onclick="window.location.href=&#39;../book-detail/BookDetailPage.html&#39;;" aria-label="Close sample reader" class="w-[36px] h-[36px] inline-flex items-center justify-center rounded-md border border-border bg-surface text-ink hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Center Reading Canvas -->
+        <main id="reader-canvas" class="flex-1 overflow-y-auto px-2xl py-2xl bg-neutral text-ink">
+          <article class="max-w-[640px] mx-auto flex flex-col gap-lg">
+            <div class="text-center pb-md border-b border-border">
+              <span class="font-mono text-label-mono text-secondary uppercase tracking-widest">Chapter One</span>
+              <h1 class="font-headline text-headline-lg text-ink mt-xs">The Lime-Plaster Courtyard</h1>
+            </div>
+
+            <div id="reader-prose" class="font-headline text-body-md leading-relaxed flex flex-col gap-md">
+              <p class="text-pretty">
+                <span class="float-left font-headline text-display-lg text-primary pr-sm leading-none pt-xs">T</span>he first rain of June always arrived at Fort Kochi not as a storm, but as a change in the weight of the air. By four in the afternoon, the sea breeze off the Arabian Sea carried the mineral scent of wet laterite and crushed curry leaves, and the teakwood shutters along Princess Street began to swell inside their brass hinges.
+              </p>
+              <p class="text-pretty">
+                Nila stood on the verandah of her grandmother’s house with a rolled measuring tape in one hand and a brass flashlight in the other. Above her, the pitched Mangalore-tile roof met the central courtyard—the <em>nadumuttam</em>—where an unroofed square of sky funneled rainwater straight into a sunken granite basin. The builders of 1924 had designed the house to drink the monsoon rather than fight it.
+              </p>
+              <p class="text-pretty">
+                “You’re looking at the wrong corner,” her uncle said from the doorway, holding two steel tumblers of steaming filter coffee. “The rot isn’t in the rafters. Look behind the carved lotus bracket on the eastern pillar.”
+              </p>
+              <p class="text-pretty">
+                When Nila climbed the three-step ladder and ran her fingers along the back of the rosewood bracket, the wood gave way—not to decay, but to a hollow cavity lined with oiled palm-leaf paper. Inside lay a bundle of linen-backed architectural drawings dated November 1961, tied with faded red surveyor’s ribbon.
+              </p>
+            </div>
+          </article>
+        </main>
+
+        <!-- Subtle Sticky Bottom Bar -->
+        <footer class="bg-surface border-t border-border px-lg py-md flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-md">
+            <span class="text-body-sm text-secondary">Enjoying the preview?</span>
+            <span class="text-body-sm font-semibold text-ink tabular-nums">Paperback ₹499</span>
+            <span class="font-mono text-label-mono text-success">In Stock</span>
+          </div>
+          <button type="button" onclick="window.location.href=&#39;../shopping-bag/ShoppingBagDrawer.html&#39;;" class="h-[40px] px-lg inline-flex items-center justify-center gap-sm bg-tertiary text-on-tertiary rounded-md text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span>Add to Bag</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const canvas = document.getElementById('reader-canvas');
+    const prose = document.getElementById('reader-prose');
+    document.querySelectorAll('.theme-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.theme-btn').forEach(function (b) {
+          b.classList.remove('bg-surface', 'text-ink', 'font-semibold', 'border', 'border-border');
+          b.classList.add('text-secondary');
+        });
+        btn.classList.add('bg-surface', 'text-ink', 'font-semibold', 'border', 'border-border');
+        btn.classList.remove('text-secondary');
+        const mode = btn.getAttribute('data-theme');
+        canvas.classList.remove('bg-neutral', 'bg-surface-subtle', 'bg-admin-sidebar', 'text-ink', 'text-admin-sidebar-ink');
+        if (mode === 'paper') {
+          canvas.classList.add('bg-neutral', 'text-ink');
+        } else if (mode === 'sepia') {
+          canvas.classList.add('bg-surface-subtle', 'text-ink');
+        } else {
+          canvas.classList.add('bg-admin-sidebar', 'text-admin-sidebar-ink');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

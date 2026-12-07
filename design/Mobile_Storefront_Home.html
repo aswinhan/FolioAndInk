@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio &amp; Ink — Mobile Bookstore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b23f6c31be3e5654===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B4332',
+        'on-primary': '#FFFFFF',
+        'secondary': '#57534E',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#B4432C',
+        'on-tertiary': '#FFFFFF',
+        'neutral': '#FAF7F2',
+        'on-neutral': '#1C1917',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1917',
+        'surface-subtle': '#F2ECE1',
+        'ink': '#1C1917',
+        'border': '#E5DDD0',
+        'accent-gold': '#9A6B16',
+        'success': '#166534',
+        'warning': '#9A3412',
+        'danger': '#991B1B',
+        'admin-canvas': '#F8FAFC',
+        'admin-sidebar': '#142921',
+        'admin-sidebar-ink': '#E7EFEA',
+        'on-admin-sidebar': '#E7EFEA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-mono': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+        'drawer-slide': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-neutral text-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-[390px] mx-auto bg-neutral">
+
+    <!-- Mobile Sticky Header -->
+    <header class="bg-surface border-b border-border sticky top-0 z-30 px-md py-sm flex flex-col gap-sm">
+      <div class="flex items-center justify-between">
+        <a href="#" class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">menu_book</span>
+          <span class="font-headline text-title-sm text-primary font-semibold">Folio &amp; Ink</span>
+        </a>
+        <button type="button" onclick="window.location.href=&#39;../mobile-express-checkout/MobileExpressCheckout.html&#39;;" aria-label="Shopping bag with 2 items" class="relative inline-flex items-center justify-center w-[40px] h-[40px] rounded-md border border-border bg-surface text-ink">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">shopping_bag</span>
+          <span class="absolute -top-xs -right-xs min-w-5 h-5 px-xs bg-tertiary text-on-tertiary rounded-pill text-label-sm flex items-center justify-center tabular-nums font-semibold">2</span>
+        </button>
+      </div>
+
+      <form role="search" class="relative flex items-center">
+        <span class="material-symbols-outlined text-secondary text-[18px] absolute left-sm pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" aria-label="Search books, authors, ISBN" placeholder="Search books, authors, ISBN..." class="w-full h-[40px] pl-xl pr-md bg-neutral text-ink placeholder:text-secondary text-body-sm border border-border rounded-pill focus:border-primary focus:ring-1 focus:ring-primary">
+      </form>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg pb-24">
+      <!-- Horizontally Scrollable Browse by Mood Pills -->
+      <section class="pt-md px-md">
+        <div class="flex items-center gap-xs overflow-x-auto pb-xs">
+          <button type="button" class="shrink-0 px-md py-xs rounded-pill bg-primary text-on-primary text-label-sm font-medium">Atmospheric</button>
+          <button type="button" class="shrink-0 px-md py-xs rounded-pill bg-surface border border-border text-ink text-label-sm">Fast-Paced</button>
+          <button type="button" class="shrink-0 px-md py-xs rounded-pill bg-surface border border-border text-ink text-label-sm">Cozy</button>
+          <button type="button" class="shrink-0 px-md py-xs rounded-pill bg-surface border border-border text-ink text-label-sm">Hopeful</button>
+          <button type="button" class="shrink-0 px-md py-xs rounded-pill bg-surface border border-border text-ink text-label-sm">Literary</button>
+        </div>
+      </section>
+
+      <!-- Compact Editorial Book of the Month Hero Card -->
+      <section class="px-md">
+        <article class="bg-surface-subtle border border-border rounded-lg p-md flex gap-md items-center">
+          <div class="w-[104px] aspect-[2/3] shrink-0 rounded-sm overflow-hidden border border-border shadow-[0_6px_16px_rgba(28,25,23,0.12)] bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAazM1wgbal5FSWbkJU0o21m1rNV9-6Dlsketg8U2cpWhE0I7OaUyO1u0BeswQXd6VcHOdwHRnw9lPKtwahwCbXyteeeOwMZeccLoUWeGBnogYemjFEhnWBM19cA9xUb9PXbTmNC4_4sL2m966-qSRBDeg6T3Ro36MKv_YFTVaZNVV99TF1odJ79Qpv-ZwJKLX8oSEWtFlRYJBVlqzAnF43OyIr4_abxy1Gg3dmhlCWiy7c81MCAMRoIyyXMpAgsG0pRz8U" alt="The Architecture of Monsoon" class="w-full h-full object-cover" data-stitch-original-src="239da381c01fb06d===../../images/cover_monsoon_architecture.jpg">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <span class="font-mono text-label-mono text-primary uppercase">Book of the Month</span>
+            <h1 class="font-headline text-title-sm text-ink leading-snug">The Architecture of Monsoon</h1>
+            <p class="text-label-sm text-secondary">Meera Subramanian</p>
+            <div class="flex items-baseline gap-xs pt-xs">
+              <span class="text-title-sm text-ink font-semibold tabular-nums">₹499</span>
+              <span class="text-label-sm text-secondary line-through tabular-nums">₹649</span>
+            </div>
+            <div class="flex items-center gap-xs pt-xs">
+              <button type="button" class="flex-1 h-[36px] bg-surface text-primary border border-primary rounded-md text-label-sm font-semibold">Look Inside</button>
+              <button type="button" class="h-[36px] px-md bg-tertiary text-on-tertiary rounded-md text-label-sm font-semibold">+ Add</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Horizontal Snapping Carousel 1: Bestsellers -->
+      <section class="flex flex-col gap-sm">
+        <div class="px-md flex items-center justify-between">
+          <h2 class="font-headline text-title-sm text-ink">Bestsellers</h2>
+          <a href="#" class="text-label-sm text-primary font-semibold">See all →</a>
+        </div>
+
+        <div class="flex gap-sm overflow-x-auto snap-x snap-mandatory px-md pb-xs">
+          <article class="snap-start shrink-0 w-[144px] bg-surface border border-border rounded-md p-sm flex flex-col gap-xs">
+            <div class="aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3BG69k4RzQZnBQCmfHbVNAMu0QKahIkPiZ3DtSh9Hx_ikZS6CCmIVkV12g4BcSSXQWhlQR2Otr-B8tL8U-Rm0NjGnLdOYEuz3cn8sN_P4rBj1gxDmhXeUyTx2XxftdRqyHT_EU8ASgP2ZG0GDKiIubImAoiqE3OKBklgFsglsndY2YLzQoaV6GWwiQf3ONkHf1_U9xtGJxoEaplzWyjj-5E57LgZuHPQaZRcaE7I128QB1QQPMsK8cAIy6A" alt="Shadows Along the Ghats" class="w-full h-full object-cover" data-stitch-original-src="be5ac260de52b116===../../images/cover_ghats_shadow.jpg">
+            </div>
+            <h3 class="font-headline text-body-sm font-semibold text-ink line-clamp-1">Shadows Along the Ghats</h3>
+            <p class="text-label-sm text-secondary truncate">Vikramaditya Rao</p>
+            <span class="text-body-sm font-semibold text-ink tabular-nums mt-auto">₹449</span>
+          </article>
+
+          <article class="snap-start shrink-0 w-[144px] bg-surface border border-border rounded-md p-sm flex flex-col gap-xs">
+            <div class="aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnXD_ZPKQdt2w0H6fI2X23cVy1UKhH6sjjI9JjJWXpoR_n_RmFmoQtA-5y_F7BHZUol5pK9Bq5DgfeW-lYeuOoB_v_Brl73nMeal7YGzycN_DLoG-RYKsWM4xhfRfOmvITQERs0oMCg4djR65z5WgH6pEpTBdjqUIb9XN3e02J3Olk6ydKY4_7TLIy36uPSlSNwaJQES3BcA3oa1tTsfIh-L9p3CMuOWyuGzwa9AMbDqQm_3T5KyHkTde8jeE" alt="The Glass Banyan" class="w-full h-full object-cover" data-stitch-original-src="762d39900c17d6dc===../../images/cover_glass_banyan.jpg">
+            </div>
+            <h3 class="font-headline text-body-sm font-semibold text-ink line-clamp-1">The Glass Banyan</h3>
+            <p class="text-label-sm text-secondary truncate">Ananya Sen</p>
+            <span class="text-body-sm font-semibold text-ink tabular-nums mt-auto">₹699</span>
+          </article>
+
+          <article class="snap-start shrink-0 w-[144px] bg-surface border border-border rounded-md p-sm flex flex-col gap-xs">
+            <div class="aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtIeecQab5wekTaUOyh61T0nY8dEq9AyvqnyI4ffXbpMeKKXyLI4q7_pU-WD1bv81iFOfanPVYFnMJWYk62mg1_EYXvZS1IbHAqj63bxPe6ro2PgJQ8eX1sf3VMLA9rZ65USOGtBGJecm7Q-1bMiEWYvD56xBxngPRhL5XfVZ9wMXP4bTr2kIpbqxpZ2FnY6o1QLaJhrk_epLhiXqTaqmrUVBRbEzbFfQted0fB5xDnQLMUfQIPKRj2C2a" alt="The Salt Clock" class="w-full h-full object-cover" data-stitch-original-src="2f662879cdd91087===../../images/cover_salt_clock.jpg">
+            </div>
+            <h3 class="font-headline text-body-sm font-semibold text-ink line-clamp-1">The Salt Clock</h3>
+            <p class="text-label-sm text-secondary truncate">Siddharth Menon</p>
+            <span class="text-body-sm font-semibold text-ink tabular-nums mt-auto">₹399</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Horizontal Snapping Carousel 2: Staff Picks -->
+      <section class="flex flex-col gap-sm">
+        <div class="px-md flex items-center justify-between">
+          <h2 class="font-headline text-title-sm text-ink">Staff Picks</h2>
+          <a href="#" class="text-label-sm text-primary font-semibold">See all →</a>
+        </div>
+
+        <div class="flex gap-sm overflow-x-auto snap-x snap-mandatory px-md pb-xs">
+          <article class="snap-start shrink-0 w-[144px] bg-surface border border-border rounded-md p-sm flex flex-col gap-xs">
+            <div class="aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaHg61wpVD29qcc6R7DkkciAvSUQ50yGhSiZxXXiCI6b-HJhkMNPjgI_3rcEGSKh-bqYMJcirF05eXLFAjGSwRB3Yrdu_ayY4KDNx_1yQ5jIioxfM_0y-Xo4ZGZxtRZ3meQoXhvEQt-IJJIc8pIst-dW4TGdwZSuohMj_Cogs5dSgb4dCg9YCzvE5YAfdm2W1VymQDRzhxAPvFU2U8Tug8SJy4pkmSQmYvla5PJ3U9Mn4i2vRCe6DmkbPUPDBuJZo" alt="Bombay Nocturne" class="w-full h-full object-cover" data-stitch-original-src="5faaec1c0ed9a47a===../../images/cover_bombay_nocturne.jpg">
+            </div>
+            <h3 class="font-headline text-body-sm font-semibold text-ink line-clamp-1">Bombay Nocturne</h3>
+            <p class="text-label-sm text-secondary truncate">Cyrus Irani</p>
+            <span class="text-body-sm font-semibold text-ink tabular-nums mt-auto">₹425</span>
+          </article>
+
+          <article class="snap-start shrink-0 w-[144px] bg-surface border border-border rounded-md p-sm flex flex-col gap-xs">
+            <div class="aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVAas62fvFonvLcH4qTAlwvmOtOPHltjaNI-Y2n1NAaGpDEletA4nVjSzF6bLNnfrbeSprAtVl5UMm7BU9LbKz_-i4yUw6MBwbtZKGHpwHZANUm92QCPgG4U_Fd9tngtJP03PuhK_JnhK12-rSONt_X8coKv_of5tQOiXxk56NOD0JjOqWkvFwM8lix194c8HwQ3GEuoU1SQzQMBGgRIPTeVqogKb63D_wEdknEAr9tQQiEt7RYi0eAEkh" alt="Letters on Paper Boats" class="w-full h-full object-cover" data-stitch-original-src="eb43de9ed56eb481===../../images/cover_paper_boats.jpg">
+            </div>
+            <h3 class="font-headline text-body-sm font-semibold text-ink line-clamp-1">Letters on Paper Boats</h3>
+            <p class="text-label-sm text-secondary truncate">Rituparna Bose</p>
+            <span class="text-body-sm font-semibold text-ink tabular-nums mt-auto">₹349</span>
+          </article>
+
+          <article class="snap-start shrink-0 w-[144px] bg-surface border border-border rounded-md p-sm flex flex-col gap-xs">
+            <div class="aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9sp2EJ11d-3Vw6GYG1ynrq1TrlcpSfM1PgO59-Ss0od9rTCEzZpDijvuVFQx7ARevsc7y_SU8mKGU995Ez-fgkglPwr5vWeIq6jhurjChub8NXyGJvtsDSYhU3bF-EvPoxojGGAvm6CV5lVHanLJ_ZtKlgMOttUI932CACawi0kalm2JEUkjNeagfV4sYgbuKHEsTQs7PD5FSM9vw83wURVH2zFexIFlKv0RU492Sgpc1H7uDfHmbNNM" alt="Tomb of Sand" class="w-full h-full object-cover" data-stitch-original-src="f0448dbe33649538===../../images/cover_tomb_sand.jpg">
+            </div>
+            <h3 class="font-headline text-body-sm font-semibold text-ink line-clamp-1">Tomb of Sand</h3>
+            <p class="text-label-sm text-secondary truncate">Geetanjali Shree</p>
+            <span class="text-body-sm font-semibold text-ink tabular-nums mt-auto">₹475</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Tab Bar (4 Clean Tabs) -->
+    <nav aria-label="Mobile navigation" class="sticky bottom-0 z-30 bg-surface border-t border-border grid grid-cols-4 py-xs">
+      <a href="../mobile-home/MobileHome.html" class="flex flex-col items-center justify-center py-xs text-primary font-semibold">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="text-label-sm">Home</span>
+      </a>
+      <a href="../mobile-book-pdp/MobileBookPDP.html" class="flex flex-col items-center justify-center py-xs text-secondary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+        <span class="text-label-sm">Discover</span>
+      </a>
+      <a href="../mobile-my-shelf/MobileMyShelf.html" class="flex flex-col items-center justify-center py-xs text-secondary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmark</span>
+        <span class="text-label-sm">My Shelf</span>
+      </a>
+      <a href="../mobile-my-shelf/MobileMyShelf.html" class="flex flex-col items-center justify-center py-xs text-secondary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="text-label-sm">Account</span>
+      </a>
+    </nav>
+
+  </div>
+  <script>
+    document.querySelectorAll('main article').forEach(function (card) {
+      card.classList.add('cursor-pointer');
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('button, a')) return;
+        window.location.href = '../mobile-book-pdp/MobileBookPDP.html';
+      });
+    });
+  </script>
+
+
+</body></html>

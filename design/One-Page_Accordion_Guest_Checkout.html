@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Checkout — Folio &amp; Ink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b23f6c31be3e5654===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B4332',
+        'on-primary': '#FFFFFF',
+        'secondary': '#57534E',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#B4432C',
+        'on-tertiary': '#FFFFFF',
+        'neutral': '#FAF7F2',
+        'on-neutral': '#1C1917',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1917',
+        'surface-subtle': '#F2ECE1',
+        'ink': '#1C1917',
+        'border': '#E5DDD0',
+        'accent-gold': '#9A6B16',
+        'success': '#166534',
+        'warning': '#9A3412',
+        'danger': '#991B1B',
+        'admin-canvas': '#F8FAFC',
+        'admin-sidebar': '#142921',
+        'admin-sidebar-ink': '#E7EFEA',
+        'on-admin-sidebar': '#E7EFEA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-mono': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+        'drawer-slide': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-neutral text-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimalist Distraction-Free Checkout Header -->
+    <header class="bg-surface border-b border-border">
+      <div class="max-w-[1280px] mx-auto px-lg py-md flex items-center justify-between">
+        <a href="../editorial-homepage/EditorialHomepage.html" class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">menu_book</span>
+          <span class="font-headline text-headline-md text-primary tracking-tight">Folio &amp; Ink</span>
+        </a>
+        <div class="flex items-center gap-xs text-label-sm text-primary font-medium">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+          <span>100% Authentic Editions · SSL Encrypted Checkout</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-lg py-2xl">
+      <div class="grid grid-cols-12 gap-2xl items-start">
+        <!-- Left Column (62% -> 7/12): 3 Accordion Steps -->
+        <div class="col-span-7 flex flex-col gap-md">
+          <h1 class="font-headline text-headline-lg text-ink mb-xs">Guest Checkout</h1>
+
+          <!-- Step 1: Completed & Collapsed Summary Card -->
+          <section class="bg-surface border border-border rounded-md p-md flex items-center justify-between gap-md">
+            <div class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-success text-[20px] mt-xs" aria-hidden="true">check_circle</span>
+              <div>
+                <h2 class="text-label-lg text-ink">1. Contact &amp; Delivery</h2>
+                <p class="text-body-sm text-secondary">Ananya Rao · 14 Indiranagar, Bengaluru 560038 · +91 98XXX XXXXX</p>
+              </div>
+            </div>
+            <button type="button" class="text-label-sm text-primary font-semibold hover:underline shrink-0">Edit</button>
+          </section>
+
+          <!-- Step 2: Completed & Collapsed Summary Card -->
+          <section class="bg-surface border border-border rounded-md p-md flex items-center justify-between gap-md">
+            <div class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-success text-[20px] mt-xs" aria-hidden="true">check_circle</span>
+              <div>
+                <h2 class="text-label-lg text-ink">2. Shipping Method</h2>
+                <p class="text-body-sm text-secondary">Free Standard Delivery (Arrives Thu, Dec 10)</p>
+              </div>
+            </div>
+            <button type="button" class="text-label-sm text-primary font-semibold hover:underline shrink-0">Edit</button>
+          </section>
+
+          <!-- Step 3: Expanded Active Step — Payment -->
+          <section class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between border-b border-border pb-sm">
+              <h2 class="text-title-sm text-ink">3. Payment Method</h2>
+              <span class="font-mono text-label-mono text-secondary">INR (₹)</span>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <!-- Option 1: UPI 1-Click Intent (Selected) -->
+              <label class="flex items-start gap-md p-md bg-neutral border-2 border-primary rounded-md cursor-pointer">
+                <input type="radio" name="payment" checked class="mt-xs text-primary focus:ring-primary">
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-label-lg text-ink">UPI 1-Click Intent — GPay, PhonePe, Paytm</span>
+                    <span class="px-sm py-xs bg-surface-subtle text-primary rounded-pill text-label-sm font-semibold">Recommended · Instant</span>
+                  </div>
+                  <p class="text-body-sm text-secondary mt-xs">Approve securely in your UPI app with zero extra fees.</p>
+                </div>
+              </label>
+
+              <!-- Option 2: Credit / Debit Card -->
+              <div class="p-md bg-surface border border-border rounded-md flex flex-col gap-md">
+                <label class="flex items-center gap-md cursor-pointer">
+                  <input type="radio" name="payment" class="text-primary focus:ring-primary">
+                  <span class="text-label-lg text-ink">Credit / Debit Card</span>
+                </label>
+                <div class="pl-lg grid grid-cols-12 gap-sm">
+                  <div class="col-span-6">
+                    <label for="card-num" class="block text-label-sm text-secondary mb-xs">Card Number</label>
+                    <input id="card-num" type="text" value="4532 8810 4291 0048" class="w-full h-[40px] px-sm bg-neutral border border-border rounded-md font-mono text-body-sm text-ink focus:border-primary focus:ring-primary">
+                  </div>
+                  <div class="col-span-3">
+                    <label for="card-exp" class="block text-label-sm text-secondary mb-xs">Expiry</label>
+                    <input id="card-exp" type="text" value="09/29" class="w-full h-[40px] px-sm bg-neutral border border-border rounded-md font-mono text-body-sm text-ink focus:border-primary focus:ring-primary">
+                  </div>
+                  <div class="col-span-3">
+                    <label for="card-cvv" class="block text-label-sm text-secondary mb-xs">CVV</label>
+                    <input id="card-cvv" type="password" value="•••" class="w-full h-[40px] px-sm bg-neutral border border-border rounded-md font-mono text-body-sm text-ink focus:border-primary focus:ring-primary">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Option 3: NetBanking -->
+              <label class="flex items-center gap-md p-md bg-surface border border-border rounded-md cursor-pointer hover:bg-neutral">
+                <input type="radio" name="payment" class="text-primary focus:ring-primary">
+                <span class="text-label-lg text-ink">NetBanking (HDFC, ICICI, SBI, Axis &amp; 40+ banks)</span>
+              </label>
+
+              <!-- Option 4: Cash on Delivery -->
+              <label class="flex items-start gap-md p-md bg-surface border border-border rounded-md cursor-pointer hover:bg-neutral">
+                <input type="radio" name="payment" class="mt-xs text-primary focus:ring-primary">
+                <div>
+                  <span class="text-label-lg text-ink">Cash on Delivery</span>
+                  <p class="text-body-sm text-secondary">₹36 COD handling fee · Quick WhatsApp confirmation required</p>
+                </div>
+              </label>
+            </div>
+
+            <!-- Plain-Language DPDP Compliance Consent Block (ZERO Pre-Ticked Checkboxes) -->
+            <div class="bg-surface-subtle border border-border rounded-md p-md flex flex-col gap-sm mt-xs">
+              <span class="font-mono text-label-mono text-primary uppercase">Communication Preferences (Optional)</span>
+              <label class="flex items-start gap-sm text-body-sm text-ink cursor-pointer">
+                <input type="checkbox" class="mt-xs rounded-sm border-border text-primary focus:ring-primary">
+                <span>Send me courier delivery alerts on WhatsApp</span>
+              </label>
+              <label class="flex items-start gap-sm text-body-sm text-ink cursor-pointer">
+                <input type="checkbox" class="mt-xs rounded-sm border-border text-primary focus:ring-primary">
+                <span>Email me curated book picks and author release alerts</span>
+              </label>
+              <a href="#" class="text-label-sm text-primary underline w-fit">Read our Plain-Language Privacy Notice</a>
+            </div>
+
+            <!-- Full-Width Terracotta CTA -->
+            <button type="button" onclick="window.location.href=&#39;../order-confirmation/OrderConfirmation.html&#39;;" class="w-full h-[48px] inline-flex items-center justify-center gap-sm bg-tertiary text-on-tertiary rounded-md text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+              <span class="tabular-nums">Pay ₹1,048 Securely</span>
+            </button>
+          </section>
+        </div>
+
+        <!-- Right Sticky Order Summary Card (5/12) -->
+        <aside class="col-span-5 bg-surface border border-border rounded-lg p-lg sticky top-8 flex flex-col gap-md">
+          <h2 class="font-headline text-title-sm text-ink border-b border-border pb-sm">Order Summary (2 books)</h2>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <div class="w-[44px] aspect-[2/3] shrink-0 rounded-sm overflow-hidden border border-border">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAazM1wgbal5FSWbkJU0o21m1rNV9-6Dlsketg8U2cpWhE0I7OaUyO1u0BeswQXd6VcHOdwHRnw9lPKtwahwCbXyteeeOwMZeccLoUWeGBnogYemjFEhnWBM19cA9xUb9PXbTmNC4_4sL2m966-qSRBDeg6T3Ro36MKv_YFTVaZNVV99TF1odJ79Qpv-ZwJKLX8oSEWtFlRYJBVlqzAnF43OyIr4_abxy1Gg3dmhlCWiy7c81MCAMRoIyyXMpAgsG0pRz8U" alt="The Architecture of Monsoon" class="w-full h-full object-cover" data-stitch-original-src="239da381c01fb06d===../../images/cover_monsoon_architecture.jpg">
+                </div>
+                <div class="min-w-0">
+                  <p class="font-headline text-body-sm font-semibold text-ink truncate">The Architecture of Monsoon</p>
+                  <p class="text-label-sm text-secondary">Paperback · Qty 1</p>
+                </div>
+              </div>
+              <span class="text-body-sm font-semibold text-ink tabular-nums shrink-0">₹499</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <div class="w-[44px] aspect-[2/3] shrink-0 rounded-sm overflow-hidden border border-border">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnXD_ZPKQdt2w0H6fI2X23cVy1UKhH6sjjI9JjJWXpoR_n_RmFmoQtA-5y_F7BHZUol5pK9Bq5DgfeW-lYeuOoB_v_Brl73nMeal7YGzycN_DLoG-RYKsWM4xhfRfOmvITQERs0oMCg4djR65z5WgH6pEpTBdjqUIb9XN3e02J3Olk6ydKY4_7TLIy36uPSlSNwaJQES3BcA3oa1tTsfIh-L9p3CMuOWyuGzwa9AMbDqQm_3T5KyHkTde8jeE" alt="The Glass Banyan" class="w-full h-full object-cover" data-stitch-original-src="762d39900c17d6dc===../../images/cover_glass_banyan.jpg">
+                </div>
+                <div class="min-w-0">
+                  <p class="font-headline text-body-sm font-semibold text-ink truncate">The Glass Banyan</p>
+                  <p class="text-label-sm text-secondary">Hardcover · Qty 1</p>
+                </div>
+              </div>
+              <span class="text-body-sm font-semibold text-ink tabular-nums shrink-0">₹549</span>
+            </div>
+          </div>
+
+          <div class="border-t border-border pt-md flex flex-col gap-xs text-body-sm">
+            <div class="flex justify-between">
+              <span class="text-secondary">Subtotal</span>
+              <span class="text-ink tabular-nums">₹1,048</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-secondary">Standard Delivery</span>
+              <span class="text-success tabular-nums font-medium">₹0 (Free)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-secondary">GST (Printed Books HSN 4901)</span>
+              <span class="text-ink tabular-nums">₹0</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-sm mt-xs border-t border-border">
+              <span class="text-title-sm text-ink font-semibold">Total</span>
+              <span class="font-headline text-headline-md text-ink tabular-nums">₹1,048</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-subtle border border-border rounded-md p-sm flex items-center gap-sm text-label-sm text-ink">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">verified_user</span>
+            <span>7-Day Damaged-Book Replacement Guarantee</span>
+          </div>
+
+          <p class="text-label-sm text-secondary">
+            Need delivery assistance? Your phone number is used strictly for courier handoff &amp; optional alerts.
+          </p>
+        </aside>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

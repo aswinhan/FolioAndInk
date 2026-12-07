@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Shelf &amp; Orders — Mobile — Folio &amp; Ink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b23f6c31be3e5654===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B4332',
+        'on-primary': '#FFFFFF',
+        'secondary': '#57534E',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#B4432C',
+        'on-tertiary': '#FFFFFF',
+        'neutral': '#FAF7F2',
+        'on-neutral': '#1C1917',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C1917',
+        'surface-subtle': '#F2ECE1',
+        'ink': '#1C1917',
+        'border': '#E5DDD0',
+        'accent-gold': '#9A6B16',
+        'success': '#166534',
+        'warning': '#9A3412',
+        'danger': '#991B1B',
+        'admin-canvas': '#F8FAFC',
+        'admin-sidebar': '#142921',
+        'admin-sidebar-ink': '#E7EFEA',
+        'on-admin-sidebar': '#E7EFEA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'pill': '9999px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-mono': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+        'drawer-slide': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-neutral text-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-[390px] mx-auto bg-neutral">
+
+    <!-- Mobile Header + Segmented Toggle -->
+    <header class="bg-surface border-b border-border sticky top-0 z-30 px-md py-sm flex flex-col gap-sm">
+      <div class="flex items-center justify-between">
+        <a href="#" class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">menu_book</span>
+          <span class="font-headline text-title-sm text-primary font-semibold">Folio &amp; Ink</span>
+        </a>
+        <span class="text-label-sm text-secondary">Ananya Rao</span>
+      </div>
+
+      <!-- Top Segmented Toggle: My Shelf | My Orders -->
+      <div class="grid grid-cols-2 bg-neutral border border-border rounded-md p-xs gap-xs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" class="py-xs rounded-sm bg-primary text-on-primary text-label-sm font-semibold">My Shelf</button>
+        <button type="button" role="tab" aria-selected="false" class="py-xs rounded-sm text-ink text-label-sm font-medium">My Orders</button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md py-md flex flex-col gap-lg pb-24">
+      <!-- Live Order Status Card -->
+      <section class="bg-surface border border-border rounded-lg p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-label-mono text-primary font-semibold">Order #FI-2026-8492</span>
+          <span class="px-sm py-xs bg-surface-subtle text-success rounded-pill text-label-sm font-semibold">Out for Delivery Today</span>
+        </div>
+
+        <!-- Visual Milestone Dots -->
+        <div class="flex items-center justify-between pt-xs">
+          <div class="flex flex-col items-center gap-xs">
+            <span class="w-3 h-3 rounded-full bg-success"></span>
+            <span class="text-label-sm text-secondary">Packed</span>
+          </div>
+          <div class="flex-1 h-0.5 bg-success mx-xs mb-4"></div>
+          <div class="flex flex-col items-center gap-xs">
+            <span class="w-3 h-3 rounded-full bg-success"></span>
+            <span class="text-label-sm text-secondary">Shipped</span>
+          </div>
+          <div class="flex-1 h-0.5 bg-primary mx-xs mb-4"></div>
+          <div class="flex flex-col items-center gap-xs">
+            <span class="w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-surface-subtle"></span>
+            <span class="text-label-sm text-primary font-semibold">Out Today</span>
+          </div>
+          <div class="flex-1 h-0.5 bg-border mx-xs mb-4"></div>
+          <div class="flex flex-col items-center gap-xs">
+            <span class="w-3 h-3 rounded-full bg-border"></span>
+            <span class="text-label-sm text-secondary">Delivered</span>
+          </div>
+        </div>
+
+        <button type="button" class="w-full h-[36px] bg-surface text-ink border border-border rounded-md text-label-sm font-semibold hover:bg-surface-subtle">Need Help / Return</button>
+      </section>
+
+      <!-- Currently Reading with Thumb-Friendly Page-Progress Sliders -->
+      <section class="flex flex-col gap-sm">
+        <h1 class="font-headline text-title-sm text-ink">Currently Reading (2)</h1>
+
+        <article class="bg-surface border border-border rounded-md p-sm flex gap-sm">
+          <div class="w-[64px] aspect-[2/3] shrink-0 rounded-sm overflow-hidden border border-border bg-surface-subtle">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAazM1wgbal5FSWbkJU0o21m1rNV9-6Dlsketg8U2cpWhE0I7OaUyO1u0BeswQXd6VcHOdwHRnw9lPKtwahwCbXyteeeOwMZeccLoUWeGBnogYemjFEhnWBM19cA9xUb9PXbTmNC4_4sL2m966-qSRBDeg6T3Ro36MKv_YFTVaZNVV99TF1odJ79Qpv-ZwJKLX8oSEWtFlRYJBVlqzAnF43OyIr4_abxy1Gg3dmhlCWiy7c81MCAMRoIyyXMpAgsG0pRz8U" alt="The Architecture of Monsoon" class="w-full h-full object-cover" data-stitch-original-src="239da381c01fb06d===../../images/cover_monsoon_architecture.jpg">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <h2 class="font-headline text-body-sm font-semibold text-ink truncate">The Architecture of Monsoon</h2>
+              <p class="text-label-sm text-secondary">Meera Subramanian</p>
+            </div>
+            <div class="flex flex-col gap-xs pt-xs">
+              <div class="flex justify-between text-label-sm tabular-nums">
+                <span class="text-ink font-medium">Page 142 of 348</span>
+                <span class="text-primary font-semibold">41%</span>
+              </div>
+              <input type="range" min="0" max="348" value="142" aria-label="Reading progress for The Architecture of Monsoon" class="w-full accent-primary">
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-border rounded-md p-sm flex gap-sm">
+          <div class="w-[64px] aspect-[2/3] shrink-0 rounded-sm overflow-hidden border border-border bg-surface-subtle">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9cKbf8vFLmJ1j38h85Ug41Iosx8DkCagUt4xTSIRw1aEPUc7OJwurmsX3jDwPRIjbVNjWm3ViUP_ikSu5qnZDg4Hqf5DW79y5uDVnZei6ZWYlJ9_VuLwJCKldDell90NG1rIQQb_4JZw3TAOiXy8MXVkqGJMmLoJs_Z_zdbJfsgtixJKk2QrZP4FnCkfRt3HcqZJqbcQ729Jl180ye0bORT_qLLrWBoX1GF9v4NiXLEh0EzbM-1yVmmuo" alt="A History of Forgotten Spices" class="w-full h-full object-cover" data-stitch-original-src="e64c8a36d40beeff===../../images/cover_spice_trade.jpg">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <h2 class="font-headline text-body-sm font-semibold text-ink truncate">A History of Forgotten Spices</h2>
+              <p class="text-label-sm text-secondary">Dr. Nandini Iyer</p>
+            </div>
+            <div class="flex flex-col gap-xs pt-xs">
+              <div class="flex justify-between text-label-sm tabular-nums">
+                <span class="text-ink font-medium">Page 210 of 290</span>
+                <span class="text-primary font-semibold">72%</span>
+              </div>
+              <input type="range" min="0" max="290" value="210" aria-label="Reading progress for A History of Forgotten Spices" class="w-full accent-primary">
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Want to Read (TBR) 3-Column 2:3 Cover Shelf -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-sm text-ink">Want to Read (TBR · 14)</h2>
+          <a href="#" class="text-label-sm text-primary font-semibold">View all →</a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-sm">
+          <a href="../mobile-book-pdp/MobileBookPDP.html" class="flex flex-col gap-xs">
+            <div class="aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3BG69k4RzQZnBQCmfHbVNAMu0QKahIkPiZ3DtSh9Hx_ikZS6CCmIVkV12g4BcSSXQWhlQR2Otr-B8tL8U-Rm0NjGnLdOYEuz3cn8sN_P4rBj1gxDmhXeUyTx2XxftdRqyHT_EU8ASgP2ZG0GDKiIubImAoiqE3OKBklgFsglsndY2YLzQoaV6GWwiQf3ONkHf1_U9xtGJxoEaplzWyjj-5E57LgZuHPQaZRcaE7I128QB1QQPMsK8cAIy6A" alt="Shadows Along the Ghats" class="w-full h-full object-cover" data-stitch-original-src="be5ac260de52b116===../../images/cover_ghats_shadow.jpg">
+            </div>
+            <span class="text-label-sm text-ink font-medium line-clamp-1">Shadows Along...</span>
+          </a>
+          <a href="../mobile-book-pdp/MobileBookPDP.html" class="flex flex-col gap-xs">
+            <div class="aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaHg61wpVD29qcc6R7DkkciAvSUQ50yGhSiZxXXiCI6b-HJhkMNPjgI_3rcEGSKh-bqYMJcirF05eXLFAjGSwRB3Yrdu_ayY4KDNx_1yQ5jIioxfM_0y-Xo4ZGZxtRZ3meQoXhvEQt-IJJIc8pIst-dW4TGdwZSuohMj_Cogs5dSgb4dCg9YCzvE5YAfdm2W1VymQDRzhxAPvFU2U8Tug8SJy4pkmSQmYvla5PJ3U9Mn4i2vRCe6DmkbPUPDBuJZo" alt="Bombay Nocturne" class="w-full h-full object-cover" data-stitch-original-src="5faaec1c0ed9a47a===../../images/cover_bombay_nocturne.jpg">
+            </div>
+            <span class="text-label-sm text-ink font-medium line-clamp-1">Bombay Nocturne</span>
+          </a>
+          <a href="../mobile-book-pdp/MobileBookPDP.html" class="flex flex-col gap-xs">
+            <div class="aspect-[2/3] w-full rounded-sm overflow-hidden border border-border bg-surface-subtle shadow-[0_6px_16px_rgba(28,25,23,0.12)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVAas62fvFonvLcH4qTAlwvmOtOPHltjaNI-Y2n1NAaGpDEletA4nVjSzF6bLNnfrbeSprAtVl5UMm7BU9LbKz_-i4yUw6MBwbtZKGHpwHZANUm92QCPgG4U_Fd9tngtJP03PuhK_JnhK12-rSONt_X8coKv_of5tQOiXxk56NOD0JjOqWkvFwM8lix194c8HwQ3GEuoU1SQzQMBGgRIPTeVqogKb63D_wEdknEAr9tQQiEt7RYi0eAEkh" alt="Letters on Paper Boats" class="w-full h-full object-cover" data-stitch-original-src="eb43de9ed56eb481===../../images/cover_paper_boats.jpg">
+            </div>
+            <span class="text-label-sm text-ink font-medium line-clamp-1">Letters on Paper...</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Tab Bar (4 Clean Tabs) -->
+    <nav aria-label="Mobile navigation" class="sticky bottom-0 z-30 bg-surface border-t border-border grid grid-cols-4 py-xs">
+      <a href="../mobile-home/MobileHome.html" class="flex flex-col items-center justify-center py-xs text-secondary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="text-label-sm">Home</span>
+      </a>
+      <a href="../mobile-home/MobileHome.html" class="flex flex-col items-center justify-center py-xs text-secondary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+        <span class="text-label-sm">Discover</span>
+      </a>
+      <a href="../mobile-my-shelf/MobileMyShelf.html" class="flex flex-col items-center justify-center py-xs text-primary font-semibold">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+        <span class="text-label-sm">My Shelf</span>
+      </a>
+      <a href="../mobile-my-shelf/MobileMyShelf.html" class="flex flex-col items-center justify-center py-xs text-secondary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="text-label-sm">Account</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
